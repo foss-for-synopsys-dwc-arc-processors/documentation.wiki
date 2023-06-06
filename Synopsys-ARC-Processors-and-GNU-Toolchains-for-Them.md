@@ -44,3 +44,15 @@ For example, option combination `-mcpu=em4 -mno-code-density` will generate code
 use code density instructions, however it will be linked with standard library that has been built
 with just `-mcpu=em4`, which uses code density instructions - therefore a final application still may
 use code density instructions.
+
+## Values of `-mcpu` for ARC EM Family
+
+| `-mcpu`    | `-mcode-density` | `-mnorm` | `-mswap` | `-mbarrel-shifter` | `-mdiv-rem` | `-mmpy-option` | `-mfpu` | `-mrf16` |
+| ---------- | ---------------- | -------- | -------- | ------------------ | ----------- | -------------- | ------- | -------- |
+| `em`       |                  |          |          |                    |             | none           |         |          |
+| `em_mini`  |                  |          |          |                    |             | none           |         | Y        |
+| `em4`      | Y                |          |          |                    |             | none           |         | Y        |
+| `arcem`    | Y                |          |          | Y                  |             | `wlh1`         |         | Y        |
+| `em4_dmips`| Y                | Y        | Y        | Y                  | Y           | `wlh1`         |         | Y        |
+| `em4_fpus` | Y                | Y        | Y        | Y                  | Y           | `wlh1`         | `fpus`  | Y        |
+| `em4_fpuda`| Y                | Y        | Y        | Y                  | Y           | `wlh1`         | `fpuda` | Y        |
