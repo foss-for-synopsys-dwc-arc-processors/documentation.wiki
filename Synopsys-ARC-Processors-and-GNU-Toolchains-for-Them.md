@@ -21,3 +21,13 @@ running complex operation systems like Linux. Some of them are listed here:
     * [ARC HS Processor Family of 64-bit cores (HS6x)](https://www.synopsys.com/dw/ipdir.php?ds=arc-HS5x-processors)
 
 You can find programmer's reference manuals and datasheets for each core on corresponding web pages.
+
+# Toolchains for Baremetal Targets
+
+GNU toolchains for ARC processors consist of GCC, Binutils and GDB. [Newlib](https://sourceware.org/newlib/) standard library is used for building baremetal applications. This table depicts which GCC driver should be used depending on ARC CPU family:
+
+| Family | Driver/Triplet |
+|--------|----------------|
+| ARCv1  | `arc-elf32-gcc`|
+| ARCv2  | `arc-elf32-gcc`|
+| ARCv3  | `arc64-elf-gcc`|
