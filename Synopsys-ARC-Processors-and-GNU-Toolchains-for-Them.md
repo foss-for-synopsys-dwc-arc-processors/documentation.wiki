@@ -2,7 +2,7 @@
 
 Synopsys ARC processors are represented by three generations of Instruction Set Architectures (ISA).
 Each ISA consists of one or more processor families with different microarchitectures. All cores may be
-configured to support little or big endianness. All families except ARC EM family may be configured to support
+configured to support little or big endianness. All families except ARC EM and ARC 600 families may be configured to support
 running complex operation systems like Linux. Some of them are listed here:
 
 1. ARCv1 ISA:
