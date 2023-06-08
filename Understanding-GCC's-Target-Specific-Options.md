@@ -34,3 +34,17 @@ use code density instructions.
 | `em4_dmips`| Y                | Y        | Y        | Y                  | Y           | `wlh1`          |          | Y        |
 | `em4_fpus` | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpus`   | Y        |
 | `em4_fpuda`| Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpuda`  | Y        |
+
+## Values of `-mcpu` for ARC 600 and 700 Families
+
+| `-mcpu`            | `-mnorm` | `-mswap` | `-mbarrel-shifter` | Multiplier    |
+| ------------------ | -------- | -------- | ------------------ | ------------- |
+| `arc700`           | Y        | Y        | Y                  | `-mmpy`       |
+| `arc600`           |          |          | Y                  |               |
+| `arc600_norm`      | Y        |          | Y                  |               |
+| `arc600_mul64`     | Y        |          | Y                  | `-mmul64`     |
+| `arc600_mul32x16`  | Y        |          | Y                  | `-mmul32x16`  |
+| `arc601`           |          |          |                    |               |
+| `arc601_norm`      | Y        |          |                    |               |
+| `arc601_mul64`     | Y        |          |                    | `-mmul64`     |
+| `arc601_mul32x16`  | Y        |          |                    | `-mmul32x16`  |
