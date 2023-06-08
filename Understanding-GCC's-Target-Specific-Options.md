@@ -11,6 +11,15 @@ use code density instructions, however it will be linked with standard library t
 with just `-mcpu=em4`, which uses code density instructions - therefore a final application still may
 use code density instructions.
 
+## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
+
+| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
+| ------------ | -------- | ------- | -------- |
+| `hs5x`       | Y        | N/A     |          |
+| `hs58`       | Y        | N/A     | Y        |
+| `hs6x`       | Y        |         | N/A      |
+| `hs68`       | Y        | Y       | N/A      |
+
 ## Values of `-mcpu` for ARC HS Family
 
 | `-mcpu=`     | `-mdiv-rem` | `-matomic` | `-mll64` | `-mmpy-option=` | `-mfpu=`   |
@@ -37,7 +46,7 @@ use code density instructions.
 
 ## Values of `-mcpu` for ARC 600 and 700 Families
 
-| `-mcpu`            | `-mnorm` | `-mswap` | `-mbarrel-shifter` | Multiplier    |
+| `-mcpu=`           | `-mnorm` | `-mswap` | `-mbarrel-shifter` | Multiplier    |
 | ------------------ | -------- | -------- | ------------------ | ------------- |
 | `arc700`           | Y        | Y        | Y                  | `-mmpy`       |
 | `arc600`           |          |          | Y                  |               |
