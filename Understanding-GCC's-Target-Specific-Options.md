@@ -50,9 +50,48 @@ Here is a comparison table for all ARCv1 and ARCv2 CPU families.
 | `-mmul64` | — | — | — | Yes |
 | `-mmul32x16` | — | — | — | Yes |
 
+You can find a short description for all target options using `--target-help` option. For example:
+
+```
+$ arc-elf32-gcc --target-help
+...
+  -mbranch-index              Enable use of BI/BIH instructions when available.
+  -mcase-vector-pcrel         Use pc-relative switch case tables - this enables case table shortening.
+  -mcmem                      Enable use of NPS400 xld/xst extension.
+  -mcode-density              Enable code density instructions for ARCv2.
+  -mcode-density-frame        Enable ENTER_S and LEAVE_S opcodes for ARCv2.
+  -mcompact-casesi            Enable compact casesi pattern.  Uses of this option are diagnosed.
+  -mcpu=CPU                   Compile code for ARC variant CPU.
+  -mcrc                       Enable variable polynomial CRC extension.  Uses of this option are diagnosed.
+  -mdiv-rem                   Enable DIV-REM instructions for ARCv2.
+  -mdpfp                      FPX: Generate Double Precision FPX (compact) instructions.
+  -mdpfp-compact              FPX: Generate Double Precision FPX (compact) instructions.
+...
+```
+
+You can find which target options are enabled or disabled by a particular `-mcpu=<...>` using
+`-Q` options. For example:
+
+```
+$ arc-elf32-gcc -Q --target-help -mcpu=archs
+...
+  -mbranch-index                        [disabled]
+  -mcase-vector-pcrel                   [disabled]
+  -mcmem                                [disabled]
+  -mcode-density                        [enabled]
+  -mcode-density-frame                  [disabled]
+  -mcompact-casesi                      [disabled]
+  -mcpu=CPU                             archs
+  -mcrc                                 [disabled]
+  -mdiv-rem                             [enabled]
+  -mdpfp                                [disabled]
+  -mdpfp-compact                        [disabled]
+...
+```
+
 ## Floating Point Options for ARCv2
 
-Here is a table which matches `-mfpu=` values to corresponding features for ARC EM and ARC HS as they defined in Architect.
+Here is a table which matches `-mfpu=` values to corresponding features for ARC EM and ARC HS as they defined in ARChitect.
 
 | `-mfpu=` | Families| `-has_fpu` | `-fpu_dp_option` | `-fpu_div_option` | `-fpu_fma_option` | `-fpu_dp_assist` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -71,9 +110,9 @@ Here is a table which matches `-mfpu=` values to corresponding features for ARC 
 
 ## Multiplication Options for ARCv2
 
-Here is a table which matches `-mmpy=` values to corresponding features for ARC EM and ARC HS as they defined in Architect.
+Here is a table which matches `-mmpy=` values to corresponding features for ARC EM and ARC HS as they defined in ARChitect.
 
-| `-mcpu=` | Aliases | Architect option for ARC HS | Architect option for ARC EM |
+| `-mcpu=` | Aliases | ARChitect option for ARC HS | ARChitect option for ARC EM |
 | ---: | --- | --- | --- |
 | 0 | `none` | `-mpy_option=none` | `-mpy_option=none` |
 | 1 |  `w` | — | — |
@@ -109,16 +148,41 @@ Here is a table which matches `-mmpy=` values to corresponding features for ARC 
 
 ## Values of `-mcpu` for ARC EM Family
 
-| `-mcpu`      | `-mcode-density` | `-mnorm` | `-mswap` | `-mbarrel-shifter` | `-mdiv-rem` | `-mmpy-option=` | `-mfpu=` | `-mrf16` |
-| ------------ | ---------------- | -------- | -------- | ------------------ | ----------- | --------------- | -------- | -------- |
-| `em`         |                  |          |          |                    |             |                 |          |          |
-| `em_mini`    |                  |          |          |                    |             |                 |          | Y        |
-| `em4`        | Y                |          |          |                    |             |                 |          |          |
-| `arcem`      | Y                |          |          | Y                  |             | `wlh1`          |          |          |
-| `em4_dmips`  | Y                | Y        | Y        | Y                  | Y           | `wlh1`          |          |          |
-| `em4_fpus`   | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpus`   |          |
-| `em4_fpuda`  | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpuda`  |          |
-| `quarkse_em` | Y                | Y        | Y        | Y                  | Y           | `wlh2`          | `quark`  |          |
+| `-mcpu`      | `-mcode-density` | `-mnorm` | `-mswap` | `-mbarrel-shifter` | `-mdiv-rem` | `-mmpy-option=` | `-mfpu=` | `-mrf16` | `-mspfp` | `-mdpfp` |
+| ------------ | ---------------- | -------- | -------- | ------------------ | ----------- | --------------- | -------- | -------- | -------- | -------- |
+| `em`         |                  |          |          |                    |             |                 |          |          |          |          |
+| `em_mini`    |                  |          |          |                    |             |                 |          | Y        |          |          |
+| `em4`        | Y                |          |          |                    |             |                 |          |          |          |          |
+| `arcem`      | Y                |          |          | Y                  |             | `wlh1`          |          |          |          |          |
+| `em4_dmips`  | Y                | Y        | Y        | Y                  | Y           | `wlh1`          |          |          |          |          |
+| `em4_fpus`   | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpus`   |          |          |          |
+| `em4_fpuda`  | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpuda`  |          |          |          |
+| `quarkse_em` | Y                | Y        | Y        | Y                  | Y           | `wlh2`          | `quark`  |          | Y        | Y        |
+
+The above `-mcpu` values correspond to specific ARC EM Processor templates presented in the ARChitect tool.
+It should be noted however that some ARC features are not currently supported in the GNU toolchain, for
+example DSP instruction support.
+
+* `-mcpu=em` doesn't correspond to any specific template, it simply defines the base ARC EM configuration without any optional instructions.
+* `-mcpu=em_mini` is same as `em`, but uses reduced register file with only 16 core registers.
+* `-mcpu=em4` is a base ARC EM core configuration with `-mcode-density` option. It corresponds to
+the following ARC EM templates in ARChitect: `em4_mini`, `em4_sensor`, `em4_ecc`, `em6_mini`, `em5d_mini`,
+`em5d_mini_v3`, `em5d_nrg`, `em7d_nrg`, `em9d_mini`. Note that those mini templates have a reduced core register
+file, but `-mcpu=em4` doesn't enable this feature.
+* `-mcpu=arcem` doesn't correspond to any specific template, it is a legacy flag preserved for compatibility with
+older GNU toolchain versions, where `-mcpu` used to select only a CPU family, while optional features were enabled
+or disabled by individual `-m<something>` options.
+* `-mcpu=em4_dmips` is a full-featured ARC EM configuration for integer operations. It corresponds to the following
+ARC EM templates in ARChitect: `em4_dmips`, `em4_rtos`, `em6_dmips`, `em4_dmips_v3`, `em4_parity`, `em6_dmips_v3`,
+`em6_gp`, `em5d_voice_audio`, `em5d_nrg_v3`, `em7d_nrg_v3`, `em7d_voice_audio`, `em9d_nrg`, `em9d_voice_audio`,
+`em11d_nrg` and `em11d_voice_audio`.
+* `-mcpu=em4_fpus` is like `em4_dmips` but with additional support for single-precision floating point unit.
+It corresponds to the following ARC EM templates in ARChitect: `em4_dmips_fpusp`, `em4_dmips_fpusp_v3`, `em5d_nrg_fpusp`
+and `em9d_nrg_fpusp`.
+* `-mcpu=em4_fpuda` is like `em4_fpus` but with additional support for double-precision assist instructions.
+It corresponds to the following ARC EM templates in ARChitect: `em4_dmips_fpuspdp` and `em4_dmips_fpuspdp_v3`.
+* `-mcpu=quarkse_em` is a configuration for ARC processor in Intel Quark SE chip. It enables additional floating
+point instructions which cannot be enable using a particular target option.
 
 ## Values of `-mcpu` for ARC 600 and 700 Families
 
