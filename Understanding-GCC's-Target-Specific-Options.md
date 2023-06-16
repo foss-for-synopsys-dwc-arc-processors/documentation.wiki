@@ -28,6 +28,29 @@ definitions of CPU families with all available and default target options.
 * [`arc-cpus.def`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc-cpus.def) -
 definitions of particular `-mcpu=<core>` targets.
 
+Here is a comparison table for all ARCv1 and ARCv2 CPU families. All available values for `-mpfu=<...>`
+and `-mmpy-option=<...>` are presented in corresponding sections for ARC CPU families.
+
+| Options | ARC HS | ARC EM | ARC 700 | ARC 600 |
+| --- | --- | --- | --- | --- |
+| `-mbarrel-shifter` | Default | Yes | Default | Yes |
+| `-mnorm` | Default | Yes | Default | Yes |
+| `-mswap` | Default | Yes | Default | Yes |
+| `-rf16` | Yes | Yes | Yes | Yes |
+| `-mfpu=<...>` | Yes | Yes | — | — |
+| `-mmpy-option=<...>` | Yes | Yes | — | — |
+| `-mcode-density`| Default | Yes | — | — |
+| `-mdiv-rem` | Yes | Yes | — | — |
+| `-matomic` | Default | — | Yes | — |
+| `-mll64` | Yes | — | — | — |
+| `-mspfp` | — | Yes | Yes | Yes |
+| `-mdpfp` | — | Yes | Yes | Yes |
+| `-msimd` | — | Yes | Yes | — |
+| `-mmargonaut` | — | — | Yes | Yes |
+| `-mea` | — | — | Yes | — |
+| `-mmul64` | — | — | — | Yes |
+| `-mmul32x16` | — | — | — | Yes |
+
 ## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
 
 | `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
