@@ -137,14 +137,18 @@ Here is a table which matches `-mmpy=` values to corresponding features for ARC 
 | `hs4xd`      | Y           | Y          | Y        | `plus_qmacw`    |            |
 | `hs38_linux` | Y           | Y          | Y        | `plus_qmacw`    | `fpud_all` |
 
-## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
+The above `-mcpu` values correspond to specific ARC EM Processor templates presented in the ARChitect tool.
 
-| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
-| ------------ | -------- | ------- | -------- |
-| `hs5x`       | Y        | N/A     |          |
-| `hs58`       | Y        | N/A     | Y        |
-| `hs6x`       | Y        |         | N/A      |
-| `hs68`       | Y        | Y       | N/A      |
+* `-mcpu=hs` corresponds to a basic ARC HS with only atomic instructions enabled. It corresponds to
+the following ARC HS templates in ARChitect: `hs34_base`, `hs36_base` and `hs38_base`.
+* `-mcpu=hs34` is like `hs` but with with additional support for standard hardware multiplier.
+It corresponds to the following ARC HS templates in ARChitect: `hs34`, `hs36` and `hs38`.
+* `-mcpu=archs` is a generic configuration, which corresponds to the default configuration in
+older GNU toolchain versions.
+* `-mcpu=hs38` is a full-featured ARC HS. It corresponds to the following ARC HS template in ARChitect: `hs38_full`.
+* `-mcpu=hs4x` and `-mcpu=hs4xd` have the same option set as `-mcpu=hs38`, but compiler will optimize
+instruction scheduling for specified processors.
+* `-mcpu=hs38_linux` is a full-featured ARC HS with additional support of double-precision FPU.
 
 ## Values of `-mcpu` for ARC EM Family
 
@@ -183,6 +187,15 @@ and `em9d_nrg_fpusp`.
 It corresponds to the following ARC EM templates in ARChitect: `em4_dmips_fpuspdp` and `em4_dmips_fpuspdp_v3`.
 * `-mcpu=quarkse_em` is a configuration for ARC processor in Intel Quark SE chip. It enables additional floating
 point instructions which cannot be enable using a particular target option.
+
+## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
+
+| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
+| ------------ | -------- | ------- | -------- |
+| `hs5x`       | Y        | N/A     |          |
+| `hs58`       | Y        | N/A     | Y        |
+| `hs6x`       | Y        |         | N/A      |
+| `hs68`       | Y        | Y       | N/A      |
 
 ## Values of `-mcpu` for ARC 600 and 700 Families
 
