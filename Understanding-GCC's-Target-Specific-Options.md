@@ -109,15 +109,16 @@ Here is a table which matches `-mmpy=` values to corresponding features for ARC 
 
 ## Values of `-mcpu` for ARC EM Family
 
-| `-mcpu`    | `-mcode-density` | `-mnorm` | `-mswap` | `-mbarrel-shifter` | `-mdiv-rem` | `-mmpy-option=` | `-mfpu=` | `-mrf16` |
-| ---------- | ---------------- | -------- | -------- | ------------------ | ----------- | --------------- | -------- | -------- |
-| `em`       |                  |          |          |                    |             |                 |          |          |
-| `em_mini`  |                  |          |          |                    |             |                 |          | Y        |
-| `em4`      | Y                |          |          |                    |             |                 |          | Y        |
-| `arcem`    | Y                |          |          | Y                  |             | `wlh1`          |          | Y        |
-| `em4_dmips`| Y                | Y        | Y        | Y                  | Y           | `wlh1`          |          | Y        |
-| `em4_fpus` | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpus`   | Y        |
-| `em4_fpuda`| Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpuda`  | Y        |
+| `-mcpu`      | `-mcode-density` | `-mnorm` | `-mswap` | `-mbarrel-shifter` | `-mdiv-rem` | `-mmpy-option=` | `-mfpu=` | `-mrf16` |
+| ------------ | ---------------- | -------- | -------- | ------------------ | ----------- | --------------- | -------- | -------- |
+| `em`         |                  |          |          |                    |             |                 |          |          |
+| `em_mini`    |                  |          |          |                    |             |                 |          | Y        |
+| `em4`        | Y                |          |          |                    |             |                 |          |          |
+| `arcem`      | Y                |          |          | Y                  |             | `wlh1`          |          |          |
+| `em4_dmips`  | Y                | Y        | Y        | Y                  | Y           | `wlh1`          |          |          |
+| `em4_fpus`   | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpus`   |          |
+| `em4_fpuda`  | Y                | Y        | Y        | Y                  | Y           | `wlh1`          | `fpuda`  |          |
+| `quarkse_em` | Y                | Y        | Y        | Y                  | Y           | `wlh2`          | `quark`  |          |
 
 ## Values of `-mcpu` for ARC 600 and 700 Families
 
