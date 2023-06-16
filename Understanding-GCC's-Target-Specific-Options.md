@@ -210,3 +210,11 @@ point instructions which cannot be enable using a particular target option.
 | `arc601_norm`      | Y        |          |                    |               |
 | `arc601_mul64`     | Y        |          |                    | `-mmul64`     |
 | `arc601_mul32x16`  | Y        |          |                    | `-mmul32x16`  |
+
+## Controlling the Memory Model
+
+| `-mcmodel` | Memory size for Data/Code |
+| -- | -- |
+| `small` | 1MB region |
+| `medium` | 4GB region (used by `-fpic`) |
+| `large` | Full memory (used by `-fPIC`) |
