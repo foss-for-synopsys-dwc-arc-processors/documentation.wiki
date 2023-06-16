@@ -86,16 +86,7 @@ Here is a table which matches `-mmpy=` values to corresponding features for ARC 
 | 8 | `plus_macd` | `-mpy_option=plus_macd` | — |
 | 9 | `plus_qmacw` | `-mpy_option=plus_qmacw` | — |
 
-## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
-
-| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
-| ------------ | -------- | ------- | -------- |
-| `hs5x`       | Y        | N/A     |          |
-| `hs58`       | Y        | N/A     | Y        |
-| `hs6x`       | Y        |         | N/A      |
-| `hs68`       | Y        | Y       | N/A      |
-
-## Values of `-mcpu` for ARC HS Family
+## Values of `-mcpu` for ARC HS3x and HS4x Families
 
 | `-mcpu=`     | `-mdiv-rem` | `-matomic` | `-mll64` | `-mmpy-option=` | `-mfpu=`   |
 | ------------ | ----------- | ---------- | -------- | --------------- | ---------- |
@@ -106,6 +97,15 @@ Here is a table which matches `-mmpy=` values to corresponding features for ARC 
 | `hs4x`       | Y           | Y          | Y        | `plus_qmacw`    |            |
 | `hs4xd`      | Y           | Y          | Y        | `plus_qmacw`    |            |
 | `hs38_linux` | Y           | Y          | Y        | `plus_qmacw`    | `fpud_all` |
+
+## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
+
+| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
+| ------------ | -------- | ------- | -------- |
+| `hs5x`       | Y        | N/A     |          |
+| `hs58`       | Y        | N/A     | Y        |
+| `hs6x`       | Y        |         | N/A      |
+| `hs68`       | Y        | Y       | N/A      |
 
 ## Values of `-mcpu` for ARC EM Family
 
