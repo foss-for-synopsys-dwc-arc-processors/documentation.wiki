@@ -13,6 +13,21 @@ use code density instructions, however it will be linked with standard library t
 with just `-mcpu=em4`, which uses code density instructions - therefore a final application still may
 use code density instructions.
 
+## Table of Target Options
+
+There are several configurations files in GCC's source tree which describe
+target options for all targets. All of them may be found in `gcc/config/arc`
+directory:
+
+* [`arc-options.def`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc-options.def),
+[`arc-opts.h`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc-opts.h),
+[`arc.opt`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc.opt) - 
+definitions and descriptions for all target options.
+* [`arc-arches.def`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc-arches.def) -
+definitions of CPU families with all available and default target options.
+* [`arc-cpus.def`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc-cpus.def) -
+definitions of particular `-mcpu=<core>` targets.
+
 ## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
 
 | `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
