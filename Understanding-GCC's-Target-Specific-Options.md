@@ -28,8 +28,7 @@ definitions of CPU families with all available and default target options.
 * [`arc-cpus.def`](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/blob/arc64/gcc/config/arc/arc-cpus.def) -
 definitions of particular `-mcpu=<core>` targets.
 
-Here is a comparison table for all ARCv1 and ARCv2 CPU families. All available values for `-mpfu=<...>`
-and `-mmpy-option=<...>` are presented in corresponding sections for ARC CPU families.
+Here is a comparison table for all ARCv1 and ARCv2 CPU families.
 
 | Options | ARC HS | ARC EM | ARC 700 | ARC 600 |
 | --- | --- | --- | --- | --- |
@@ -50,6 +49,25 @@ and `-mmpy-option=<...>` are presented in corresponding sections for ARC CPU fam
 | `-mea` | — | — | Yes | — |
 | `-mmul64` | — | — | — | Yes |
 | `-mmul32x16` | — | — | — | Yes |
+
+## Floating Points Options for ARCv2
+
+Here is a table which matches `-mfpu=` values to corresponding features for ARC EM and ARC HS as they defined in Architect.
+
+| `-mfpu=` | Families| `-has_fpu` | `-fpu_dp_option` | `-fpu_div_option` | `-fpu_fma_option` | `-fpu_dp_assist` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fpus` | EM, HS | On | — | — | — | — |
+| `fpus_div` | EM, HS | On | — | On | — | — |
+| `fpus_fma` | EM, HS | On | — | — | On | — |
+| `fpus_all` | EM, HS | On | — | On | On | — |
+| `fpud` | HS | On | On | — | — | — |
+| `fpud_div` | HS | On | On | On | — | — |
+| `fpud_fma` | HS | On | On | — | On | — |
+| `fpud_all` | HS | On | On | On | On | — |
+| `fpuda` | EM | On | — | — | — | On |
+| `fpuda_div` | EM | On | — | On | — | On |
+| `fpuda_fma` | EM | On | — | — | On | On |
+| `fpuda_all` | EM | On | — | On | On | On |
 
 ## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
 
