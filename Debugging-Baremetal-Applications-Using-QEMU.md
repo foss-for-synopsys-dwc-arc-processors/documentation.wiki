@@ -26,8 +26,8 @@ make install
 Configure your environment:
 
 ```bash
-export QEMU_HOME=/tools/qemu
-export PATH=$QEMU_HOME/bin:$PATH
+export QEMU_HOME="/tools/qemu"
+export PATH="${QEMU_HOME}/bin:$PATH"
 ```
 
 # Building and Debugging Applications
