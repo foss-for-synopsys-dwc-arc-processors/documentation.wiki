@@ -74,3 +74,42 @@ $ qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic \
                   -no-reboot -serial stdio -semihosting -kernel main.elf
 Hello, World!
 ```
+
+# Building "Hello, World!" for QEMU using MetaWare Development Toolkit
+
+MetaWare’s standard runtime library does not support input/output interfaces of QEMU for ARC. But it is possible
+to implement your own basic `hostlink` library for MetaWare to meet QEMU's requirements. You have to implement at least
+one function to add support of simple output:
+
+```c
+int _write (int handle, const char *buf, unsigned int count)
+{
+    unsigned int i = 0;
+    while (i < count)
+    {
+        *(char *) 0x90000000 = buf[i++];
+    }
+    return count;
+}
+```
+
+It's a slightly modified `_write` from `libqemu.a` for [Newlib](https://github.com/foss-for-synopsys-dwc-arc-processors/newlib/blob/arc-2022.09/libgloss/arc/qemu-write.c). Save it as `write.c` file and compile it along with `main.c`:
+
+```bash
+# For ARC HS3x/HS4x
+ccac -av2hs -Hhostlib= main.c write.c -o main-ccac-archs.elf
+
+# For ARC HS5x
+ccac -av3hs -Hhostlib= main.c write.c -o main-ccac-arc32.elf
+
+# For ARC HS6x
+ccac -arc64 -Hhostlib= main.c write.c -o main-ccac-arc64.elf
+```
+
+Run it using QEMU:
+
+```bash
+qemu-system-arc -M arc-sim -cpu archs -m 1G -monitor none -display none -nographic -no-reboot -serial stdio -kernel main-ccac-archs.elf
+qemu-system-arc -M arc-sim -cpu hs5x -m 1G -monitor none -display none -nographic -no-reboot -serial stdio -kernel main-ccac-arc32.elf
+qemu-system-arc64 -M arc-sim -cpu hs6x -m 1G -monitor none -display none -nographic -no-reboot -serial stdio -kernel main-ccac-arc64.elf
+```
