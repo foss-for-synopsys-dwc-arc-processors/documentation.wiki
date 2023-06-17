@@ -75,7 +75,7 @@ $ qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic \
 Hello, World!
 ```
 
-# Building "Hello, World!" for QEMU using MetaWare Development Toolkit
+# Building and Running "Hello, World!" Using MetaWare Development Toolkit
 
 MetaWare’s standard runtime library does not support input/output interfaces of QEMU for ARC. But it is possible
 to implement your own basic `hostlink` library for MetaWare to meet QEMU's requirements. You have to implement at least
