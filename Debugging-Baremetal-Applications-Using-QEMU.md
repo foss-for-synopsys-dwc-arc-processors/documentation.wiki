@@ -97,19 +97,27 @@ It's a slightly modified `_write` from `libqemu.a` for [Newlib](https://github.c
 
 ```bash
 # For ARC HS3x/HS4x
-ccac -av2hs -Hhostlib= main.c write.c -o main-ccac-archs.elf
+ccac -av2hs -Hhostlib= main.c write.c -o main.elf
 
 # For ARC HS5x
-ccac -av3hs -Hhostlib= main.c write.c -o main-ccac-arc32.elf
+ccac -av3hs -Hhostlib= main.c write.c -o main.elf
 
 # For ARC HS6x
-ccac -arc64 -Hhostlib= main.c write.c -o main-ccac-arc64.elf
+ccac -arc64 -Hhostlib= main.c write.c -o main.elf
 ```
 
 Run it using QEMU:
 
 ```bash
-qemu-system-arc -M arc-sim -cpu archs -m 1G -monitor none -display none -nographic -no-reboot -serial stdio -kernel main-ccac-archs.elf
-qemu-system-arc -M arc-sim -cpu hs5x -m 1G -monitor none -display none -nographic -no-reboot -serial stdio -kernel main-ccac-arc32.elf
-qemu-system-arc64 -M arc-sim -cpu hs6x -m 1G -monitor none -display none -nographic -no-reboot -serial stdio -kernel main-ccac-arc64.elf
+# For ARC HS3x/HS4x
+qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic \
+                -no-reboot -serial stdio -kernel main.elf
+
+# For ARC HS5x
+qemu-system-arc -M arc-sim -cpu hs5x -monitor none -display none -nographic \
+                -no-reboot -serial stdio -kernel main.elf
+
+# For ARC HS6x
+qemu-system-arc64 -M arc-sim -cpu hs6x -monitor none -display none -nographic \
+                  -no-reboot -serial stdio -kernel main.elf
 ```
