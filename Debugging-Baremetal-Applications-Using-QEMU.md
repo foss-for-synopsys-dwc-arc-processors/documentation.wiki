@@ -41,6 +41,57 @@ table of tools and options for a particular family:
 | ARC HS5x | `arc64-elf-gcc` | `-mcpu=hs5x` | `qemu-system-arc` | `-M arc-sim -cpu hs5x` |
 | ARC HS6x | `arc64-elf-gcc` | `-mcpu=hs6x` | `qemu-system-arc64` | `-M arc-sim -cpu hs6x` |
 
+Suppose that `main.c` contains an application to be debugged on QEMU for ARC HS3x/4x:
+
+```c
+int main()
+{
+    return 0;
+}
+```
+
+Then build it:
+
+```bash
+arc-elf32-gcc -mcpu=archs -specs=nosys.specs -g main.c -o main.elf
+```
+
+Start a GDB server with default port 1234:
+
+```bash
+qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic -no-reboot \
+                -s -S -kernel main.elf
+```
+
+Debug the application:
+
+```
+$ arc-elf32-gdb -quiet main.elf
+Reading symbols from main.elf...
+(gdb) target remote :1234
+Remote debugging using :1234
+0x00000124 in __start ()
+(gdb) load
+Loading section .init, size 0x22 lma 0x100
+Loading section .text, size 0x1554 lma 0x124
+Loading section .fini, size 0x16 lma 0x1678
+Loading section .ivt, size 0x54 lma 0x168e
+Loading section .data, size 0x534 lma 0x36e8
+Loading section .ctors, size 0x8 lma 0x3c1c
+Loading section .dtors, size 0x8 lma 0x3c24
+Loading section .sdata, size 0x10 lma 0x3c2c
+Start address 0x00000124, load size 6964
+Transfer rate: 1700 KB/sec, 696 bytes/write.
+(gdb) b main
+Breakpoint 1 at 0x276: file main.c, line 3.
+(gdb) c
+Continuing.
+
+Breakpoint 1, main () at main.c:3
+3               return 0;
+(gdb)
+```
+
 # Building and Running "Hello, World!"
 
 Consider a simple example code (save it as `main.c`):
