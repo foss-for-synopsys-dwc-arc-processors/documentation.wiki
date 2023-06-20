@@ -156,3 +156,14 @@ $ ls
 main.c memory.x
 $ arc-elf32-gcc -mcpu=archs -Wl,-marcv2elfx --defsym=ivtbase_addr=0x90000000 main.c -o main.elf
 ```
+
+# Memory Maps for Hardware Platforms
+
+You can find valid memory mappings for particular hardware platforms in documentation.
+Here is a list of resources with memory maps for Synopsys' development platforms:
+
+* [ARC Development Systems Forum Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home) contains documentation for all Synopsys' development platforms. User guides contain descriptions of memory mappings.
+* [Newlib](https://github.com/foss-for-synopsys-dwc-arc-processors/newlib/tree/arc64) repository for ARC contains predefined
+  memory maps for some of development platforms  in `libgloss/arc` directory.
+* [toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain) repository also contains predefined
+  memory maps for some of development platforms in `extras/dev_systems` directory.
