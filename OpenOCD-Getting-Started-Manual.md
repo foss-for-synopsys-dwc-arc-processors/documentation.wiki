@@ -1,20 +1,4 @@
-ARC Bookshelf: Plain text OpenOCD Getting Started manual
-========================================================
-
-Content:
-
-1. How to build OpenOCD on Linux
-2. How to build OpenOCD for Windows (cross compile on Linux)
-3. How to build OpenOCD on macOS
-4. How to use OpenOCD on Linux
-5. How to use OpenOCD on Windows
-6. How to use OpenOCD on macOS
-7. Advanced debug commands
-8. Some useful ARC development commands
-9. Find your way in the source code
-10. Digilent cable installation instructions
-11. How to program a bit-file into FPGA with the Digilent HS cable
-12. Running internal testsuite
+# Content
 
 Important notes:
 
@@ -24,8 +8,7 @@ Important notes:
 2. There is NO Flash support in ARC OpenOCD.
 
 
-1. How to build OpenOCD on Linux
---------------------------------
+# How to build OpenOCD on Linux
 
 Install prerequisites: libtool, autoconf, automake, GCC, Git, makeinfo, libusb
 and its development package. Command to install those on Ubuntu 12.04/14.04 build
@@ -104,8 +87,7 @@ cable to the host computer:
     # Disconnect JTAG cable from host, then connect again.
 
 
-2. How to build OpenOCD for Windows (cross compile on Linux)
-------------------------------------------------------------
+# How to build OpenOCD for Windows
 
 It is possible to use OpenOCD on Windows with FTDI-based debug cables using a
 `ftdi` interface and libusb driver (further down called ftdi/libusb). Note,
@@ -161,8 +143,7 @@ default), copy </libusbx/install/path>/bin/libusb-1.0.dll to the OpenOCD bin
 directory. Copy OpenOCD installation to Window host.
 
 
-3. How to build OpenOCD on macOS
---------------------------------
+# How to build OpenOCD on macOS
 
 Install prerequisites: see README.OSX.
 
@@ -189,8 +170,7 @@ Now build and install:
     $ sudo make install
 
 
-4. How to use OpenOCD on Linux
------------------------------------------------------------
+# How to use OpenOCD on Linux
 
 > Connection host is a host that is connected to the debug target via USB cable
 > and runs OpenOCD. Debug host is a hsot that runs GDB, which connects to the
@@ -252,8 +232,7 @@ Resume execution to reach function exit:
   (gdb) continue
 
 
-5. How to use OpenOCD on Windows
---------------------------------
+# How to use OpenOCD on Windows
 
 WinUSB driver should be used to allow OpenOCD to connect to debug cable and
 that driver would replace FTDI proprietary drivers for Digilent cables or EM
@@ -268,8 +247,7 @@ complain about driver files created by Zadig. After installing the driver
 everything is the same as on Linux: run OpenOCD, connect to it with GDB, etc.
 
 
-6. How to use OpenOCD on macOS
-------------------------------
+# How to use OpenOCD on macOS
 
 > Connection host is a host that is connected to the debug target via USB cable
 > and runs OpenOCD. Debug host is a hsot that runs GDB, which connects to the
@@ -304,8 +282,7 @@ Run OpenOCD:
 See for tag Run OpenOCD at How to use OpenOCD on Linux.
 
 
-7. Advanced debug commands
---------------------------
+# Advanced debug commands
 
 With the GDB "monitor" command, you have "direct" access to the core without
 any interference from GDB anymore! With other words, GDB has no notion of
@@ -329,8 +306,7 @@ removed in future, when ARC OpenOCD will fully support flexible register
 configurations.
 
 
-8. Some useful ARC development commands
----------------------------------------
+# Some useful ARC development commands
 
 Some command that might be useful during development:
 
@@ -342,8 +318,7 @@ Some command that might be useful during development:
     $ arc-elf32-readelf -x 1 u-boot.elf | more
 
 
-9. Find your way in the source code
------------------------------------
+# Find your way in the source code
 
 Automake makefile entry starts from: src/target/Makefile.am
 
@@ -367,8 +342,7 @@ In src/target is the ARC specific code base:
 	arc_trgt.c + .h		target/board system functions
 
 
-10. Digilent driver installation instructions
----------------------------------------------
+# Digilent driver installation instructions
 
 OpenOCD doesn't use Digilent drivers to communicate with Digilent debug cables,
 instead it uses it's own implementation of FTDI MPSSE protocol, which us
@@ -394,8 +368,7 @@ Untar and install products:
     $ cd ..
 
 
-11. How to program a bit-file into FPGA with the Digilent HS cable
-------------------------------------------------------------------
+# How to program a bit-file into FPGA with the Digilent HS cable
 
 Below is an example given of how to program a Xilinx ML509 FPGA developers
 board. NOTE: make sure the Digilent HS cable is connected to the right
@@ -431,8 +404,7 @@ JTAG scan chain.
     Programming device. Do not touch your board. This may take a few minutes...
     Programming succeeded.
 
-12. Running internal testsuite
-------------------------------
+# Running internal testsuite
 
 There is a set of internal test for ARC and OpenOCD (consisting of just a
 single test at the moment of this writing, though...). This testsuite aim is to
