@@ -78,3 +78,5 @@ Idx Name          Size      VMA       LMA       File off  Algn
 ```
 
 Therefore the default linker emulation is not applicable for applications which handle interrupts. It can be used safely only with applications which don't handle interrupts and only on simulations which simulate whole address space, like following templates: `em6_dmips`, `em6_gp`, `em6_mini`, `em7d_nrg`, `em7d_voice_audio`, `em11d_nrg`, `em11d_voice_audio`, `hs36_base`, `hs36`, `hs38_base`, `hs38`, `hs38_full`, `hs38_slc_full`.
+
+# Using `arcv2elfx` linker emulation
