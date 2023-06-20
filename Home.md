@@ -10,7 +10,7 @@
 
 # Debugging Baremetal Applications on Hardware Platforms
 
-* [[Spec Files, Memory Maps and Linker Scripts]]
+* [[Memory Maps and Linker Scripts]]
 * [[Using OpenOCD for Debugging Applications]]
 * [[Debugging Baremetal Applications on Development Platforms]]
 * [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
