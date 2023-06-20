@@ -32,11 +32,14 @@ export PATH="${QEMU_HOME}/bin:$PATH"
 
 # Building and Debugging Applications
 
-| CPU family | Toolchain | QEMU binary | ARC-specific QEMU options |
-| --- | --- | --- | --- |
-| ARC HS3x/HS4x | `arc-elf32-gcc` | `qemu-system-arc` | `-M arc-sim -cpu archs` |
-| ARC HS5x | `arc64-elf-gcc` | `qemu-system-arc` | `-M arc-sim -cpu hs5x` |
-| ARC HS6x | `arc64-elf-gcc` | `qemu-system-arc64` | `-M arc-sim -cpu hs6x` |
+QEMU supports running and debugging applications for ARC HS3x/HS4x, HS5x and HS6x families. Here is a
+table of tools and options for a particular family:
+
+| CPU family | Toolchain | `-mcpu=` | QEMU binary | ARC-specific QEMU options |
+| --- | --- | --- | --- | --- |
+| ARC HS3x/HS4x | `arc-elf32-gcc` | `-mcpu=archs` | `qemu-system-arc` | `-M arc-sim -cpu archs` |
+| ARC HS5x | `arc64-elf-gcc` | `-mcpu=hs5x` | `qemu-system-arc` | `-M arc-sim -cpu hs5x` |
+| ARC HS6x | `arc64-elf-gcc` | `-mcpu=hs6x` | `qemu-system-arc64` | `-M arc-sim -cpu hs6x` |
 
 # Building and Running "Hello, World!"
 
