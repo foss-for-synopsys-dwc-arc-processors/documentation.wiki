@@ -1,43 +1,29 @@
-# Content
-
-Important notes:
+# Important Notes
 
 1. This document uses term "Digilent HS" to refer to both HS1 and HS2 cables.
-   Statements that are applicable only to selected cable mention it explicitly.
+   Statements, which are applicable only to the selected cable, mention it explicitly.
    Digilent HS3 hasn't been tested with OpenOCD for ARC.
 2. There is NO Flash support in ARC OpenOCD.
 
-
 # How to build OpenOCD on Linux
 
-Install prerequisites: libtool, autoconf, automake, GCC, Git, makeinfo, libusb
-and its development package. Command to install those on Ubuntu 12.04/14.04 build
-host:
+Firstly, you need to install libtool, autoconf, automake, GCC, Git, makeinfo,
+libusb and its development package.  asciidoc and texinfo-tex are optional
+dependencies for building documentation.
 
-    $ sudo apt-get install libtool git-core build-essential autoconf automake
-    texinfo libusb-1.0-dev pkg-config
+Command to install prerequisites on Ubuntu:
 
-Some Ubuntu versions might have libusb package with name `libusb-1.0.0`.
+```bash
+sudo apt-get install libtool git-core build-essential autoconf \
+                     automake texinfo libusb-1.0-0 libusb-1.0-0-dev \
+                     pkg-config
+```
 
-Command to install prerequisites on RHEL 6:
+Command to install prerequisites on RHEL 7:
 
-    $ sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git
-
-Optional dependencies required to build documentation are: asciidoc and
-texinfo-tex.
-
-Also OpenOCD requires autoconf of version at least 2.64 to work, however
-CentOS/RHEL 6 systems have only version 2.63. Version 2.68 can be downloaded
-from EPEL, however it will install autoconf as /usr/bin/autoconf268, so that
-doesn't work for OpenOCD. The easiest solution is to download and build
-autoconf from the source.
-
-	$ wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.64.tar.xz
-	$ tar xaf autoconf-2.64.tar.xz
-	$ cd autoconf-2.64
-	$ ./configure --prefix=/usr/local
-	$ make
-	$ sudo make install
+```bash
+sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git
+```
 
 Download OpenOCD sources:
 
@@ -85,7 +71,6 @@ cable to the host computer:
 
     $ sudo udevadm control --reload-rules
     # Disconnect JTAG cable from host, then connect again.
-
 
 # How to build OpenOCD for Windows
 
