@@ -109,5 +109,45 @@ PROVIDE (__end_heap = (0x17FFFFFF) );
 ```
 
 `MEMORY` section specifies platform's memory regions: base addresses and lengths.
+You can use arbitrary names for these regions.
 `REGION_ALIAS` commands translate platform's regions to standard region names
 expected by the linker emulation. There are 4 such standard regions:
+
+* `startup` - interrupt vector table and initialization code. By default it's mapped to `0x0` address and if you map `startup` to a different one, then you also need to pass this address to the linker using `--defsym=ivtbase_addr=<...>` option or to GCC itself using `-Wl,--defsym=ivtbase_addr=<...>` option.
+* `text` - other code sections.
+* `data` - data sections.
+* `sdata` - small data sections.
+
+Also, 2 symbols are provided to specify end of data region in memory - __stack_top and __end_heap. They effectively point to same address, although __stack_top should be 4-byte aligned. __stack_top is a location where stack starts and it will grow downward. Heap starts at the address immediately following end of data sections (.noinit section to be exact) and grows upward to __end_heap. Therefore heap and stack grow towards each other and eventually may collide and overwrite each over. This linker emulation doesn’t provide any protection against this scenario.
+
+You can compile your application against that `memory.x` file by passing `-marcv2elfx` to the linker or
+`-Wl,-marcv2elfx` to GCC itself:
+
+```
+$ ls
+main.c memory.x
+$ arc-elf32-gcc -mcpu=em4_dmips -Wl,-marcv2elfx main.c -o main.elf
+```
+
+Here is an example of `memory.x` for HS Development Kit:
+
+```
+MEMORY
+{
+    DRAM : ORIGIN = 0x90000000, LENGTH = 0x50000000
+}
+
+REGION_ALIAS("startup", DRAM)
+REGION_ALIAS("text", DRAM)
+REGION_ALIAS("data", DRAM)
+REGION_ALIAS("sdata", DRAM)
+```
+
+`startup` is mapped to `0x90000000`. It means that you have to pass `-Wl,--defsym=ivtbase_addr=<...>` option too.
+You can compile your application against that `memory.x` this way:
+
+```
+$ ls
+main.c memory.x
+$ arc-elf32-gcc -mcpu=archs -Wl,-marcv2elfx --defsym=ivtbase_addr=0x90000000 main.c -o main.elf
+```
