@@ -77,6 +77,37 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, DATA
 ```
 
-Therefore the default linker emulation is not applicable for applications which handle interrupts. It can be used safely only with applications which don't handle interrupts and only on simulations which simulate whole address space, like following templates: `em6_dmips`, `em6_gp`, `em6_mini`, `em7d_nrg`, `em7d_voice_audio`, `em11d_nrg`, `em11d_voice_audio`, `hs36_base`, `hs36`, `hs38_base`, `hs38`, `hs38_full`, `hs38_slc_full`.
+Therefore the default linker emulation is not applicable for applications which handle interrupts.
+It can be used safely only with applications which don't handle interrupts and only on simulations
+which simulate whole address space, like following templates: `em6_dmips`, `em6_gp`, `em6_mini`,
+`em7d_nrg`, `em7d_voice_audio`, `em11d_nrg`, `em11d_voice_audio`, `hs36_base`, `hs36`, `hs38_base`,
+`hs38`, `hs38_full`, `hs38_slc_full`.
 
 # Using `arcv2elfx` linker emulation
+
+If you use `arcv2elfx` linker emulation, then linker searches for `memory.x` file with definition of
+a custom memory map. It is searched in the current working directory and in directories listed via
+`-L` option.
+
+Here is an example of `memory.x` for EM11D core in EM Starter Kit v2.3:
+
+```
+MEMORY
+{
+    ICCM : ORIGIN = 0x00000000, LENGTH = 64K
+    DRAM : ORIGIN = 0x10000000, LENGTH = 128M
+    DCCM : ORIGIN = 0x80000000, LENGTH = 64K
+}
+
+REGION_ALIAS("startup", ICCM)
+REGION_ALIAS("text", ICCM)
+REGION_ALIAS("data", DRAM)
+REGION_ALIAS("sdata", DRAM)
+
+PROVIDE (__stack_top = (0x17FFFFFF & -4) );
+PROVIDE (__end_heap = (0x17FFFFFF) );
+```
+
+`MEMORY` section specifies platform's memory regions: base addresses and lengths.
+`REGION_ALIAS` commands translate platform's regions to standard region names
+expected by the linker emulation. There are 4 such standard regions:
