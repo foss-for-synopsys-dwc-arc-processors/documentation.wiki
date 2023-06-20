@@ -50,7 +50,7 @@ int main()
 }
 ```
 
-Then build it:
+Then build it (we use `-specs=nosys.specs` if input/output operations are not needed):
 
 ```bash
 arc-elf32-gcc -mcpu=archs -specs=nosys.specs -g main.c -o main.elf
@@ -90,6 +90,27 @@ Continuing.
 Breakpoint 1, main () at main.c:3
 3               return 0;
 (gdb)
+```
+
+# Using a Socket Instead of Port
+
+If port 1234 is busy then you can connect to the GDB server using a socket.
+Expose GDB server through socket instead of port
+
+```bash
+qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic -no-reboot \
+                -chardev socket,path=/tmp/gdb-socket,server=on,wait=off,id=gdb0 \
+                -gdb chardev:gdb0 -S -kernel main.elf
+```
+
+Connect to the GDB server
+```
+$ arc-elf32-gdb -quiet main.elf
+Reading symbols from main.elf...
+(gdb) target remote /tmp/gdb-socket
+Remote debugging using /tmp/gdb-socket
+0x00000124 in __start ()
+...
 ```
 
 # Building and Running "Hello, World!"
