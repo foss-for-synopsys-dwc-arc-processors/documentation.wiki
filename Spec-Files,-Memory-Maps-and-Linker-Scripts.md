@@ -118,7 +118,12 @@ expected by the linker emulation. There are 4 such standard regions:
 * `data` - data sections.
 * `sdata` - small data sections.
 
-Also, 2 symbols are provided to specify end of data region in memory - __stack_top and __end_heap. They effectively point to same address, although __stack_top should be 4-byte aligned. __stack_top is a location where stack starts and it will grow downward. Heap starts at the address immediately following end of data sections (.noinit section to be exact) and grows upward to __end_heap. Therefore heap and stack grow towards each other and eventually may collide and overwrite each over. This linker emulation doesn’t provide any protection against this scenario.
+Also, the example provides these symbols (both of them may be omitted and default values will be used):
+
+* `__stack_top` points to the top of the stack. It must be 4-byte aligned In the example it points to the end
+  of DRAM regions, because stack grows downward.
+* `__end_heap` points to the end of the heap. Heap starts at the end of data sections
+  and grows upward to `__end_heap`.
 
 You can compile your application against that `memory.x` file by passing `-marcv2elfx` to the linker or
 `-Wl,-marcv2elfx` to GCC itself:
