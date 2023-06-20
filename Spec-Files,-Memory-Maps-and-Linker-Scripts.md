@@ -47,3 +47,34 @@ target's memory by debugger, bootloader or they are already in the ROM mapped to
 
 If linker uses an invalid memory map for a particular platform, then some parts of the application will be loaded
 to the memory incorrectly. For example, it may be accidentally written to peripherals' region and cause an error.
+
+That default linker emulation places all loadable ELF sections in a row after each other starting at address `0x0`.
+This is usually enough for an application prototyping, however real systems often have much more complex memory maps
+with CCM regions, peripherals' region, etc.
+
+Default linker emulation also puts interrupt vector table (`.ivt` section) between code and data sections and doesn't
+align `.ivt` properly (`.ivt` must be 1KiB-aligned for ARC processors). Here is an example:
+
+```
+$ arc-elf32-gcc -mcpu=em4_dmips main.c -o main.elf
+$ arc-elf32-objdump -h main.elf
+
+main.elf:     file format elf32-littlearc
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .init         00000022  00000100  00000100  00000100  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .text         00003c28  00000124  00000124  00000124  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .fini         00000016  00003d4c  00003d4c  00003d4c  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  3 .rodata       00000014  00003d64  00003d64  00003d64  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .ivt          00000054  00003d78  00003d78  00003d78  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  5 .data         00000530  00005dcc  00005dcc  00003dcc  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+```
+
+Therefore the default linker emulation is not applicable for applications which handle interrupts. It can be used safely only with applications which don't handle interrupts and only on simulations which simulate whole address space, like following templates: `em6_dmips`, `em6_gp`, `em6_mini`, `em7d_nrg`, `em7d_voice_audio`, `em11d_nrg`, `em11d_voice_audio`, `hs36_base`, `hs36`, `hs38_base`, `hs38`, `hs38_full`, `hs38_slc_full`.
