@@ -43,7 +43,7 @@ SECTIONS
 
 Linux user-space applications are loaded by the dynamic linker in their own virtual memory address space,
 where they do not collide with other applications. On the other side, baremetal applications are loaded into
-target's memory by debugger, bootloader or they are already in the ROM mapped to specific location.
+target's memory by debugger, bootloader or they are already in the ROM mapped to a specific location.
 
 If linker uses an invalid memory map for a particular platform, then some parts of the application will be loaded
 to the memory incorrectly. For example, it may be accidentally written to peripherals' region and cause an error.
