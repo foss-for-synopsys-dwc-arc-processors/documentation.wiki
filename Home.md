@@ -3,12 +3,12 @@
 * [[Synopsys ARC Processors and GNU Toolchains for Them]]
 * [[Understanding GCC's Target Specific Options]]
 
-# Building and Debugging Baremetal Applications on Simulators
+# Debugging Baremetal Applications on Simulators
 
 * [[Debugging Baremetal Applications Using nSIM]]
 * [[Debugging Baremetal Applications Using QEMU]]
 
-# Building and Debugging Baremetal Applications on Hardware Platforms
+# Debugging Baremetal Applications on Hardware Platforms
 
 * [[Spec Files, Memory Maps and Linker Scripts]]
 * [[Debugging Baremetal Applications on EM Starter Kit]]
