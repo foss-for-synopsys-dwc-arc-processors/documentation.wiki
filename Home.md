@@ -11,8 +11,8 @@
 # Debugging Baremetal Applications on Hardware Platforms
 
 * [[Spec Files, Memory Maps and Linker Scripts]]
-* [[Debugging Baremetal Applications on EM Starter Kit]]
-* [[Debugging Baremetal Applications on HS Development Platform]]
+* [[Using OpenOCD for Debugging Applications]]
+* [[Debugging Baremetal Applications on Development Platforms]]
 * [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
 * [[Debugging Baremetal Applications on AXS SDP (Ashling Opella-XD)]]
 
