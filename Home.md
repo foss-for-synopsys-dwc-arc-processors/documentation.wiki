@@ -13,8 +13,8 @@
 * [[Spec Files, Memory Maps and Linker Scripts]]
 * [[Debugging Baremetal Applications on EM Starter Kit]]
 * [[Debugging Baremetal Applications on HS Development Platform]]
-* [[Debugging Baremetal Applications on AXS (OpenOCD)]]
-* [[Debugging Baremetal Applications on AXS (Ashling Opella-XD)]]
+* [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
+* [[Debugging Baremetal Applications on AXS SDP (Ashling Opella-XD)]]
 
 # Testing the Toolchain
 
