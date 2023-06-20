@@ -12,6 +12,7 @@
 
 * [[Memory Maps and Linker Scripts]]
 * [[Using OpenOCD for Debugging Applications]]
+* [[OpenOCD Getting Started Manual]]
 * [[Debugging Baremetal Applications on Development Platforms]]
 * [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
 * [[Debugging Baremetal Applications on AXS SDP (Ashling Opella-XD)]]
@@ -20,7 +21,3 @@
 
 * [[Running DejaGNU Tests]]
 * [[Running Glibc Tests]]
-
-# Other
-
-* [[OpenOCD Getting Started Manual]]
