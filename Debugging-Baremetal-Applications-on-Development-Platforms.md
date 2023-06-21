@@ -6,7 +6,29 @@ You can use any software to connect to the serial port terminal:
 * On Windows you can use HyperTerminal or Putty.
 * On Linux you can use `minicom`, `gtkterm`, `cutecom`, etc.
 
-# Debugging Applications on HS Development Kit
+# Working with EM Starter Kit
+
+## About the Board
+
+Please refer to board's documentation for detailed information about how to setup the board for initial operation:
+
+* [EM Starter Kit 2.2/2.3](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home#arc-em-starter-kit-1)
+
+## Build Applications
+
+## Connecting Using UART
+
+You need to configure these parameters to interact with the serial port:
+
+* baud-rate 115200
+* 8 data bits
+* 1 stop Bit
+
+For `minicom` use this command:
+
+    minicom -8 -b 115200 -D /dev/ttyUSB1
+
+# Working with HS Development Kit
 
 ## About the Board
 
@@ -35,7 +57,7 @@ A simple build if you are not going to use UART and interrupts:
 
 ## Connecting Using UART
 
-For any of them, you need to configure parameters to interact with the serial port this way:
+You need to configure these parameters to interact with the serial port:
 
 * baud-rate 115200
 * 8 data bits
