@@ -1,4 +1,4 @@
-# Connecting to a Board Using UART
+# Connecting Using UART
 
 Connecting a board to the host computer allows you using a serial port terminal for interacting with the board.
 You can use any software to connect to the serial port terminal:
@@ -33,7 +33,7 @@ A simple build if you are not going to use UART and interrupts:
 
     arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs main.c -o main.elf
 
-## Connecting to the Boards Using UART
+## Connecting Using UART
 
 For any of them, you need to configure parameters to interact with the serial port this way:
 
