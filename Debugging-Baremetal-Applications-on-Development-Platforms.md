@@ -105,3 +105,17 @@ hsdk-4xd#
 | EMSK 2.3 | EM11D | `emsk.specs` | `emsk2.2_em11d.x` | `-mcpu=em4_fpuda -mfpu=fpuda_all` |
 | HSDK | HS3x | `hsdk.specs` | `hsdk.x` | `-mcpu=hs38_linux` |
 | HSDK 4x/4xD | HS4x/HS4xD | `hsdk.specs` | `hsdk.x` | `-mcpu=hs38_linux` |
+| IoTDK | ??? | `iotdk.specs` | `iotdk.x` | `-mcpu=em4_dmips` |
+
+# Debugging Applications Using OpenOCD
+
+| Board | OpenOCD configuration |
+| --- | --- |
+| EMSK 1 | `snps_em_sk_v1.cfg` |
+| EMSK 2.0 | `snps_em_sk_v2.1.cfg` |
+| EMSK 2.1 | `snps_em_sk_v2.1.cfg` |
+| EMSK 2.2 | `snps_em_sk_v2.2.cfg` |
+| EMSK 2.3 | `snps_em_sk_v2.3.cfg` |
+| HSDK | `snps_hsdk.cfg` |
+| HSDK 4x/4xD | `snps_hsdk.cfg` |
+| IoTDK | `snps_iotdk.cfg` |
