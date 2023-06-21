@@ -25,9 +25,9 @@ Command to install prerequisites on RHEL 7:
 sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git
 ```
 
-Download OpenOCD sources:
+Download OpenOCD sources and checkout the latest release:
 
-    $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/openocd
+    $ git clone -b arc-2021.09 https://github.com/foss-for-synopsys-dwc-arc-processors/openocd
     $ cd openocd
 
 Configure OpenOCD. Consult `configure --help` and generic OpenOCD documentation
