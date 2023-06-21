@@ -1,6 +1,23 @@
-# Build Applications for HS Development Kit
+# Connecting to a Board Using UART
 
-Build with support of UART:
+Connecting a board to the host computer allows you using a serial port terminal for interacting with the board.
+You can use any software to connect to the serial port terminal:
+
+* On Windows you can use HyperTerminal or Putty.
+* On Linux you can use `minicom`, `gtkterm`, `cutecom`, etc.
+
+# Debugging Applications on HS Development Kit
+
+## About the Board
+
+HS Development Kit is based on a custom designed Synopsys ARC SoC containing the ARC HS38x4 (quad core) processor. Please refer to board's documentation for detailed information about how to setup the board for initial operation:
+
+* [ARC HS Development Kit](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home#arc-hs-development-kit-1)
+* [ARC HS4x/HS4xD Development Kit](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home#arc-hs4xhs4xd-development-kit-1)
+
+## Build Applications
+
+Build an application with support of UART:
 
     cp <path-to-toolchain>/arc-*/lib/hsdk.x memory.x
     arc-elf32-gcc -mcpu=hs38_linux -specs=hsdk.specs main.c -o main.elf
@@ -12,9 +29,61 @@ to catch memory errors):
     arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs -marcv2elfx \
                   --defsym=ivtbase_addr=0x90000000 main.c -o main.elf
 
-A simple build if you are not going to use interrupts:
+A simple build if you are not going to use UART and interrupts:
 
     arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs main.c -o main.elf
+
+## Connecting to the Boards Using UART
+
+For any of them, you need to configure parameters to interact with the serial port this way:
+
+* baud-rate 115200
+* 8 data bits
+* 1 stop Bit
+* No HW/SW flow control
+
+For `minicom` use this command:
+
+    minicom -8 -b 115200 -D /dev/ttyUSB0 -s
+
+Then choose `Serial port setup`, press `F` to disable `Hardware Flow Control`, press `Enter` key
+and then choose `Exit` to close the configuration menu.
+
+After resetting HSDK you will see this output of the bootloader:
+
+```
+After resetting HSDK you will see this output of the bootloader:
+
+********************************
+**       Synopsys, Inc.       **
+**   ARC HS Development Kit   **
+********************************
+** IC revision: Rev 2.0
+** Bootloader verbosity: Normal
+** Starting HS Core 1
+** HS Core running @ 500 MHz
+fptr = 8** HS Core fetching application from SPI flash
+** HS Core starting application
+<debug_uart> 
+
+U-Boot 2020.01 (Apr 26 2020 - 22:30:20 +0300)
+
+CPU:   ARC HS v4.0 at 500 MHz
+Model: snps,hsdk-4xd
+Board: Synopsys ARC HS4x/HS4xD Development Kit
+DRAM:  1 GiB
+Relocation Offset is: 3ef8a000
+MMC:   mmc0@f000a000: 0
+Loading Environment from FAT... MMC: no card present
+In:    serial0@f0005000
+Out:   serial0@f0005000
+Err:   serial0@f0005000
+Clock values are saved to environment
+Net:   
+Warning: ethernet@f0008000 (eth0) using random MAC address - c2:26:b0:99:98:4a
+eth0: ethernet@f0008000
+hsdk-4xd# 
+```
 
 # Development Platforms
 
