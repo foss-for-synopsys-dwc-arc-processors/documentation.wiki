@@ -21,8 +21,8 @@ sudo apt-get install libtool git-core build-essential autoconf \
 Install prerequisites for RHEL/CentOS 7:
 
 ```bash
-sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git \
-                 make which
+sudo yum install libtool gcc autoconf automake texinfo libusb1 libusb1-devel \
+                 git make which
 ```
 
 Download OpenOCD sources and checkout the latest release:
