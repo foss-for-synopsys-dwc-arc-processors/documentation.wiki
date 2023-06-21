@@ -22,13 +22,14 @@ sudo apt-get install libtool git-core build-essential autoconf \
 Command to install prerequisites on RHEL 7:
 
 ```bash
-sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git which
+sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git \
+                 make which
 ```
 
 Download OpenOCD sources and checkout the latest release:
 
-    $ git clone -b arc-2021.09 https://github.com/foss-for-synopsys-dwc-arc-processors/openocd
-    $ cd openocd
+    git clone -b arc-2021.09 https://github.com/foss-for-synopsys-dwc-arc-processors/openocd
+    cd openocd
 
 Configure OpenOCD. Consult `configure --help` and generic OpenOCD documentation
 for details. For ARC you would want to have an ftdi driver.
