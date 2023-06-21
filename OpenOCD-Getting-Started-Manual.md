@@ -8,8 +8,7 @@
 # How to build OpenOCD on Linux
 
 Firstly, you need to install libtool, autoconf, automake, GCC, Git, makeinfo,
-libusb and its development package.  asciidoc and texinfo-tex are optional
-dependencies for building documentation.
+libusb and its development package.
 
 Command to install prerequisites on Ubuntu:
 
@@ -31,14 +30,12 @@ Download OpenOCD sources and checkout the latest release:
     git clone -b arc-2021.09 https://github.com/foss-for-synopsys-dwc-arc-processors/openocd
     cd openocd
 
-Configure OpenOCD. Consult `configure --help` and generic OpenOCD documentation
-for details. For ARC you would want to have an ftdi driver.
+Configure OpenOCD (use your own `--prefix` path):
 
-    $ ./bootstrap
-    $ ./configure --enable-ftdi --disable-doxygen-html
+    ./bootstrap
+    ./configure --enable-ftdi --prefix=/tools/openocd
 
 Notes:
-  * if documentation is required, remove the option `--disable-doxygen-html`
   * for development activities, add those options:
     `--enable-verbose --enable-verbose-jtag-io`
   * if build fails and there in error log there is something about "warnings
