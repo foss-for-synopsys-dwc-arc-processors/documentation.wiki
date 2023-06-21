@@ -33,13 +33,11 @@ Download OpenOCD sources and checkout the latest release:
 Configure OpenOCD (use your own `--prefix` path):
 
     ./bootstrap
-    ./configure --enable-ftdi --prefix=/tools/openocd
+    ./configure --enable-ftdi --disable-werror --prefix=/tools/openocd
 
 Notes:
   * for development activities, add those options:
     `--enable-verbose --enable-verbose-jtag-io`
-  * if build fails and there in error log there is something about "warnings
-    treated as errors", then try to configure with option `--disable-werror`.
 
 Build and install:
 
