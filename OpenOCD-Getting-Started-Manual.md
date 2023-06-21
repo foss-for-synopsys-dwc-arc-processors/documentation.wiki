@@ -10,7 +10,7 @@
 Firstly, you need to install libtool, autoconf, automake, GCC, Git, makeinfo,
 libusb and its development package.
 
-Command to install prerequisites on Ubuntu:
+Install prerequisites for Ubuntu:
 
 ```bash
 sudo apt-get install libtool git-core build-essential autoconf \
@@ -18,7 +18,7 @@ sudo apt-get install libtool git-core build-essential autoconf \
                      pkg-config
 ```
 
-Command to install prerequisites on RHEL 7:
+Install prerequisites for RHEL/CentOS 7:
 
 ```bash
 sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git \
