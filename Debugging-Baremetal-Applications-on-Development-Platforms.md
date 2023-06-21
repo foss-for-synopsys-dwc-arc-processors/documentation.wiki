@@ -14,3 +14,5 @@
 | EMSK 2.3 | EM7D | `emsk.specs` | `emsk2.2_em9d.x` | `-mcpu=em4_dmips` |
 | EMSK 2.3 | EM9D | `emsk.specs` | `emsk2.2_em9d.x` | `-mcpu=em4_fpus -mfpu=fpus_all` |
 | EMSK 2.3 | EM11D | `emsk.specs` | `emsk2.2_em11d.x` | `-mcpu=em4_fpuda -mfpu=fpuda_all` |
+| HSDK | HS3x | `hsdk.specs` | `hsdk.x` | `-mcpu=hs38_linux` |
+| HSDK 4x/4xD | HS4x/HS4xD | `hsdk.specs` | `hsdk.x` | `-mcpu=hs38_linux` |
