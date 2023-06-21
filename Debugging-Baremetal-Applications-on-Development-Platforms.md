@@ -16,6 +16,18 @@ Please refer to board's documentation for detailed information about how to setu
 
 ## Build Applications
 
+Suppose, that EMSK 2.2/2.3 is used and EM7D core is selected.
+
+Build an application with support of UART:
+
+    cp <path-to-toolchain>/arc-*/lib/emsk2.2_em9d.x memory.x
+    arc-elf32-gcc -mcpu=em4_dmips -specs=emsk.specs main.c -o main.elf
+
+Build without support of UART:
+
+    cp <path-to-toolchain>/arc-*/lib/emsk2.2_em9d.x memory.x
+    arc-elf32-gcc -mcpu=em4_dmips -specs=nosys.specs -Wl,-marcv2elfx main.c -o main.elf
+
 ## Connecting Using UART
 
 You need to configure these parameters to interact with the serial port:
@@ -48,8 +60,8 @@ Build without support of UART, but if you are going to use interrupts (it allows
 to catch memory errors):
 
     cp <path-to-toolchain>/arc-*/lib/hsdk.x memory.x
-    arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs -marcv2elfx \
-                  --defsym=ivtbase_addr=0x90000000 main.c -o main.elf
+    arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs -Wl,-marcv2elfx \
+                  -Wl,--defsym=ivtbase_addr=0x90000000 main.c -o main.elf
 
 A simple build if you are not going to use UART and interrupts:
 
@@ -74,8 +86,6 @@ and then choose `Exit` to close the configuration menu.
 After resetting HSDK you will see this output of the bootloader:
 
 ```
-After resetting HSDK you will see this output of the bootloader:
-
 ********************************
 **       Synopsys, Inc.       **
 **   ARC HS Development Kit   **
