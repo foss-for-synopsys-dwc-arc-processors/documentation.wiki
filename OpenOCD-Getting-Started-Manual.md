@@ -22,7 +22,7 @@ sudo apt-get install libtool git-core build-essential autoconf \
 Command to install prerequisites on RHEL 7:
 
 ```bash
-sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git
+sudo yum install libtool gcc autoconf automake texinfo libusb1-devel git which
 ```
 
 Download OpenOCD sources and checkout the latest release:
