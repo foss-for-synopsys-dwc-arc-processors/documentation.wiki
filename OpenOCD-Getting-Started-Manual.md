@@ -5,10 +5,7 @@
    Digilent HS3 hasn't been tested with OpenOCD for ARC.
 2. There is NO Flash support in ARC OpenOCD.
 
-# How to build OpenOCD on Linux
-
-Firstly, you need to install libtool, autoconf, automake, GCC, Git, makeinfo,
-libusb and its development package.
+# Building OpenOCD for Linux
 
 Install prerequisites for Ubuntu:
 
@@ -34,10 +31,6 @@ Configure OpenOCD (use your own `--prefix` path):
 
     ./bootstrap
     ./configure --enable-ftdi --disable-werror --prefix=/tools/openocd
-
-Notes:
-  * for development activities, add those options:
-    `--enable-verbose --enable-verbose-jtag-io`
 
 Build and install:
 
@@ -70,7 +63,7 @@ cable to the host computer:
     $ sudo udevadm control --reload-rules
     # Disconnect JTAG cable from host, then connect again.
 
-# How to build OpenOCD for Windows
+# Building OpenOCD for Windows
 
 It is possible to use OpenOCD on Windows with FTDI-based debug cables using a
 `ftdi` interface and libusb driver (further down called ftdi/libusb). Note,
