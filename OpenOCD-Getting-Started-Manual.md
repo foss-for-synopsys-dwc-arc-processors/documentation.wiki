@@ -41,12 +41,14 @@ Notes:
   * if build fails and there in error log there is something about "warnings
     treated as errors", then try to configure with option `--disable-werror`.
 
-Now build and install:
-    $ make
-    $ sudo make install
+Build and install:
 
-It is possible to run OpenOCD from build directory, without installing, however
-this is out of scope of this document.
+    make
+    make install
+
+Configure your environment (use your own installation path):
+
+    export PATH=/tools/openocd/bin:$PATH
 
 Finally you need to configure udev rules in such way that OpenOCD would be able
 to claim your JTAG debug cable. In common case for ARC this is an FTDI-based
