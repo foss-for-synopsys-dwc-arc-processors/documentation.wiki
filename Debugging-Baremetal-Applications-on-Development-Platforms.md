@@ -5,3 +5,12 @@
 | EMSK 2.0 | EM5D | `emsk.specs` | `emsk2.1_em5d.x` | `-mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter` |
 | EMSK 2.0 | EM7D | `emsk.specs` | `emsk2.1_em7d.x` | `-mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter` |
 | EMSK 2.0 | EM7DFPU | `emsk.specs` | `emsk2.1_em7d.x` | `-mcpu=em4 -mswap -mnorm -mmpy-option=wlh3 -mbarrel-shifter -mfpu=fpuda_all` |
+| EMSK 2.1 | EM5D | `emsk.specs` | `emsk2.1_em5d.x` | `-mcpu=em4_dmips -mmpy-option=wlh3` |
+| EMSK 2.1 | EM7D | `emsk.specs` | `emsk2.1_em7d.x` | `-mcpu=em4_dmips -mmpy-option=wlh3` |
+| EMSK 2.1 | EM7DFPU | `emsk.specs` | `emsk2.1_em7d.x` | `-mcpu=em4_fpuda -mmpy-option=wlh3` |
+| EMSK 2.2 | EM7D | `emsk.specs` | `emsk2.2_em9d.x` | `-mcpu=em4_dmips` |
+| EMSK 2.2 | EM9D | `emsk.specs` | `emsk2.2_em9d.x` | `-mcpu=em4_fpus -mfpu=fpus_all` |
+| EMSK 2.2 | EM11D | `emsk.specs` | `emsk2.2_em11d.x` | `-mcpu=em4_fpuda -mfpu=fpuda_all` |
+| EMSK 2.3 | EM7D | `emsk.specs` | `emsk2.2_em9d.x` | `-mcpu=em4_dmips` |
+| EMSK 2.3 | EM9D | `emsk.specs` | `emsk2.2_em9d.x` | `-mcpu=em4_fpus -mfpu=fpus_all` |
+| EMSK 2.3 | EM11D | `emsk.specs` | `emsk2.2_em11d.x` | `-mcpu=em4_fpuda -mfpu=fpuda_all` |
