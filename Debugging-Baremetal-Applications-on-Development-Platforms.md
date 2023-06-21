@@ -1,3 +1,23 @@
+# Build Applications for HS Development Kit
+
+Build with support of UART:
+
+    cp <path-to-toolchain>/arc-*/lib/hsdk.x memory.x
+    arc-elf32-gcc -mcpu=hs38_linux -specs=hsdk.specs main.c -o main.elf
+
+Build without support of UART, but if you are going to use interrupts (it allows
+to catch memory errors):
+
+    cp <path-to-toolchain>/arc-*/lib/hsdk.x memory.x
+    arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs -marcv2elfx \
+                  --defsym=ivtbase_addr=0x90000000 main.c -o main.elf
+
+A simple build if you are not going to use interrupts:
+
+    arc-elf32-gcc -mcpu=hs38_linux -specs=nosys.specs main.c -o main.elf
+
+# Development Platforms
+
 | Board | Core | `-specs=` | Memory map | GCC options |
 | --- | --- | --- | --- | --- |
 | EMSK 1 | EM4 | `emsk.specs` | `emsk1_em4.x` | `-mcpu=em4_dmips -mmpy-option=wlh5` |
