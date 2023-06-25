@@ -60,7 +60,8 @@ After that an archive with the plugin will be saved here:
 You can install the plugin to Eclipse for Linux this way:
 
 ```shell
-unzip arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip -d eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins
+unzip arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip \
+      -d eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins
 rm -f eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins/artifacts.jar \
       eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins/content.jar
 echo "-Dosgi.instance.area.default=@user.home/ARC_GNU_IDE_Workspace" >> eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/eclipse.ini
