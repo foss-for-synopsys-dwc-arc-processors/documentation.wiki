@@ -32,6 +32,10 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
 * [[Debugging Baremetal Applications on AXS SDP (Ashling Opella-XD)]]
 
+# Eclipse IDE
+
+* [[Building and Installing the Plugin]]
+
 # Testing the Toolchain
 
 * [[Running Newlib Tests]]
