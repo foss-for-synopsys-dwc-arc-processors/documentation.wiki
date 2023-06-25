@@ -33,6 +33,8 @@ Configure OpenOCD (use your own `--prefix` path):
     ./configure --enable-ftdi --disable-werror \
                 --disable-doxygen-html --prefix=/tools/openocd
 
+Also, you can pass `--enable-verbose` and `--enable-verbose-jtag-io` options for development activities.
+
 Build and install:
 
     make
@@ -118,34 +120,6 @@ Build and install:
 If your application uses libusb and is being linked dynamically (this is by
 default), copy </libusbx/install/path>/bin/libusb-1.0.dll to the OpenOCD bin
 directory. Copy OpenOCD installation to Window host.
-
-
-# How to build OpenOCD on macOS
-
-Install prerequisites: see README.OSX.
-
-Download OpenOCD sources:
-
-    $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/openocd
-    $ cd openocd
-
-Configure OpenOCD. Consult `configure --help` and generic OpenOCD documentation
-for details. For ARC you would want to have an ftdi driver.
-
-    $ ./bootstrap
-    $ ./configure --enable-ftdi --disable-doxygen-html
-
-Notes:
-  * if documentation is required, remove the option `--disable-doxygen-html`
-  * for development activities, add those options:
-    `--enable-verbose --enable-verbose-jtag-io`
-  * if build fails and there in error log there is something about "warnings
-    treated as errors", then try to configure with option `--disable-werror`.
-
-Now build and install:
-    $ make
-    $ sudo make install
-
 
 # How to use OpenOCD on Linux
 
