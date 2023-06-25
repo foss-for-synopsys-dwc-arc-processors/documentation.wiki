@@ -122,7 +122,7 @@ eth0: ethernet@f0008000
 hsdk-4xd# 
 ```
 
-# Development Platforms
+# Development Platforms Table
 
 | Board | Core | `-specs=` | Memory map | GCC options |
 | --- | --- | --- | --- | --- |
