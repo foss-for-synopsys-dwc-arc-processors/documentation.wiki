@@ -5,6 +5,7 @@
 * [Linux's](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki)
 * [GCC's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/wiki)
 * [Glibc's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki)
+* [QEMU's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki)
 * [OpenOCD's Readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2021.09/doc/README.ARC)
 * [ARC Development Systems Forum Wiki ](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home)
 
