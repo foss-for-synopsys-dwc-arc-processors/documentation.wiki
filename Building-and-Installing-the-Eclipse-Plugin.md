@@ -1,5 +1,7 @@
 # Preparing an Environment
 
+> ℹ️ All builds and mirrors for Eclipse IDE itself may be found on [release's page](https://www.eclipse.org/downloads/packages/release/2020-03/r/eclipse-ide-cc-developers-includes-incubating-components).
+
 We will assume that our build directory is `/build/eclipse`. All necessary
 tools, directories and prerequisite will be place there. Thus, go to this
 directory first:
@@ -11,18 +13,12 @@ Also create a directory for storing downloaded Maven packages:
 
     mkdir /build/eclipse/repository
 
-## Maven
+Download and extract Maven:
 
     wget https://dlcdn.apache.org/maven/maven-3/3.5.4/binaries/apache-maven-3.5.4-bin.tar.gz
     tar -xf apache-maven-3.5.4-bin.tar.gz
 
-## JDK
-
 Download and extract [JDK 11](https://www.oracle.com/eg/java/technologies/javase/jdk11-archive-downloads.html) to `/build/eclipse/jdk-11.0.17`.
-
-## Eclipse IDE
-
-> ℹ️ All builds and mirrors may be found on [release's page](https://www.eclipse.org/downloads/packages/release/2020-03/r/eclipse-ide-cc-developers-includes-incubating-components).
 
 Download and extract Eclipse 2020.03 with CDT for Linux:
 
@@ -34,9 +30,7 @@ Download and extract Eclipse 2020.03 with CDT for Windows:
     wget https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2020-03/R/eclipse-cpp-2020-03-R-incubation-win32-x86_64.zip
     tar -xf eclipse-cpp-2020-03-R-incubation-win32-x86_64.zip
 
-## The Plugin for Eclipse
-
-Clone the corresponding repository:
+Clone a plugin's repository:
 
     git clone https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse
 
