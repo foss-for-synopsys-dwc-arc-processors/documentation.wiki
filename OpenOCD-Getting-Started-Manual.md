@@ -256,19 +256,6 @@ core and aux registers. However some command for register access will be
 removed in future, when ARC OpenOCD will fully support flexible register
 configurations.
 
-
-# Some useful ARC development commands
-
-Some command that might be useful during development:
-
-    $ arc-elf32-readelf u-boot.elf
-    $ arc-elf32-readelf -S u-boot.elf
-    $ arc-elf32-readelf u-boot.elf
-    $ arc-elf32-readelf -x --hex-dump=.text u-boot.elf | more
-    $ arc-elf32-readelf -x --hex-dump=1 u-boot.elf | more
-    $ arc-elf32-readelf -x 1 u-boot.elf | more
-
-
 # Find your way in the source code
 
 Automake makefile entry starts from: src/target/Makefile.am
