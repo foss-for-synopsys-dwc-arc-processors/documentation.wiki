@@ -39,3 +39,18 @@ Download and extract Eclipse 2020.03 with CDT for Windows:
 Clone the corresponding repository:
 
     git clone https://github.com/foss-for-synopsys-dwc-arc-processors/arc_gnu_eclipse
+
+# Building the Plugin
+
+Use this commands:
+
+```shell
+export JAVA_HOME=/build/eclipse/jdk-11.0.17
+export PATH=$JAVA_HOME/bin:$PATH
+/build/eclipse/apache-maven-3.5.4/bin/mvn \
+    -Dmaven.repo.local=/build/eclipse/repository clean install
+```
+
+After that an archive with the plugin will be saved here:
+
+    /build/eclipse/arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip
