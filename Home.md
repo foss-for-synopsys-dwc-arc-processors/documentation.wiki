@@ -1,5 +1,8 @@
 # Sources
 
+This Wiki is an attempt to gather and organize the documentation for ARC GNU tools.
+Here is a list of all the documentation pages scattered across all repositories:
+
 * [Toolchain's Documentation](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/)
 * [Toolchain's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki)
 * [Linux's](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki)
