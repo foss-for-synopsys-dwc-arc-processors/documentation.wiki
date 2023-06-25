@@ -6,6 +6,11 @@ You can use any software to connect to the serial port terminal:
 * On Windows you can use HyperTerminal or Putty.
 * On Linux you can use `minicom`, `gtkterm`, `cutecom`, etc.
 
+You can find detailed instructions for particular boards in corresponding sections:
+
+* [EM Starter Kit](#connecting-using-uart-1)
+* [HS Development Kit](#connecting-using-uart-2)
+
 # Working with EM Starter Kit
 
 ## About the Board
