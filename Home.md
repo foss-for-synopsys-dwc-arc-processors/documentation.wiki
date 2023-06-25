@@ -1,3 +1,13 @@
+# Sources
+
+* [Toolchain's Documentation](https://foss-for-synopsys-dwc-arc-processors.github.io/toolchain/)
+* [Toolchain's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki)
+* [Linux's](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki)
+* [GCC's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/wiki)
+* [Glibc's Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/glibc/wiki)
+* [OpenOCD's Readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2021.09/doc/README.ARC)
+* [ARC Development Systems Forum Wiki ](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home)
+
 # Common Topics About Toolchains
 
 * [[Synopsys ARC Processors and GNU Toolchains for Them]]
