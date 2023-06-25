@@ -34,6 +34,6 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 # Testing the Toolchain
 
-* [[Running DejaGNU Tests]]
+* [[Running Newlib Tests]]
 * [[Running Glibc Tests]]
 * [[Release Testing Plan]]
