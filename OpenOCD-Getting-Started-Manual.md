@@ -30,7 +30,8 @@ Download OpenOCD sources and checkout the latest release:
 Configure OpenOCD (use your own `--prefix` path):
 
     ./bootstrap
-    ./configure --enable-ftdi --disable-werror --prefix=/tools/openocd
+    ./configure --enable-ftdi --disable-werror \
+                --disable-doxygen-html --prefix=/tools/openocd
 
 Build and install:
 
