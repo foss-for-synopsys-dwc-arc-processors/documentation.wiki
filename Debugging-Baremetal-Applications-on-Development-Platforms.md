@@ -21,6 +21,9 @@ Please refer to board's documentation for detailed information about how to setu
 
 ## Build Applications
 
+> ℹ️ Refer to [Development Platforms Table](#development-platforms-table) section for
+> for options for all available configurations of the board.
+
 Suppose, that EMSK 2.2/2.3 is used and EM7D core is selected.
 
 Build an application with support of UART:
@@ -55,6 +58,9 @@ HS Development Kit is based on a custom designed Synopsys ARC SoC containing the
 * [ARC HS4x/HS4xD Development Kit](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home#arc-hs4xhs4xd-development-kit-1)
 
 ## Build Applications
+
+> ℹ️ Refer to [Development Platforms Table](#development-platforms-table) section for
+> for options for all available configurations of the board.
 
 Build an application with support of UART:
 
