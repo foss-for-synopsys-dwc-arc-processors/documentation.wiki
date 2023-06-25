@@ -53,4 +53,25 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 After that an archive with the plugin will be saved here:
 
-    /build/eclipse/arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip
+    arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip
+
+# Installing the Plugin
+
+You can install the plugin to Eclipse for Linux this way:
+
+```shell
+unzip arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip -d eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins
+rm -f eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins/artifacts.jar \
+      eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/dropins/content.jar
+echo "-Dosgi.instance.area.default=@user.home/ARC_GNU_IDE_Workspace" >> eclipse-cpp-2020-03-R-incubation-linux-gtk-x86_64/eclipse.ini
+```
+
+You can install the plugin to Eclipse for Windows this way:
+
+```shell
+unzip arc_gnu_eclipse/repository/target/repository-2019.9.0-SNAPSHOT.zip \
+      -d eclipse-cpp-2020-03-R-incubation-win32-x86_64/dropins
+rm -f eclipse-cpp-2020-03-R-incubation-win32-x86_64/dropins/artifacts.jar \
+      eclipse-cpp-2020-03-R-incubation-win32-x86_64/dropins/content.jar
+echo "-Dosgi.instance.area.default=@user.home/ARC_GNU_IDE_Workspace" >> eclipse-cpp-2020-03-R-incubation-win32-x86_64/eclipse.ini
+```
