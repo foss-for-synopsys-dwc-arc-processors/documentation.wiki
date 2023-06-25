@@ -34,7 +34,7 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 # Eclipse IDE
 
-* [[Building and Installing the Plugin]]
+* [[Building and Installing the Eclipse Plugin]]
 
 # Testing the Toolchain
 
