@@ -158,7 +158,7 @@ You can compile your application against that `memory.x` this way:
 ```
 $ ls
 main.c memory.x
-$ arc-elf32-gcc -mcpu=archs -Wl,-marcv2elfx --defsym=ivtbase_addr=0x90000000 main.c -o main.elf
+$ arc-elf32-gcc -mcpu=archs -Wl,-marcv2elfx -Wl,--defsym=ivtbase_addr=0x90000000 main.c -o main.elf
 ```
 
 # Memory Maps for Hardware Platforms
