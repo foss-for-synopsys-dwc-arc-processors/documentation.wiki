@@ -44,6 +44,12 @@ Use `-on cycles` to enable NCAM:
 $ nsimdrv -on cycles main.elf
 ```
 
+Print simulation statistics at the end of a simulation using `-on nsim_print_stats_on_exit` option:
+
+```
+$ nsimdrv -on nsim_print_stats_on_exit main.elf
+```
+
 Use `-on nsim_trace` and `-p nsim_trace-output=trace.txt` options to trace instructions (omit `nsim_trace-output` if you want to print trace log right into `stdout`):
 
 ```
