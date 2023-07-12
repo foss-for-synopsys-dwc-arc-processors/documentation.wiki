@@ -41,7 +41,7 @@ You can run nSIM in NCAM mode - Near Cycle-Accurate Mode. This mode activates co
 Use `-on cycles` to enable NCAM:
 
 ```
-$ nsimdrv -on cycles main.elf
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles main.elf
 ```
 
 Print simulation statistics at the end of a simulation using `-on nsim_print_stats_on_exit` option:
@@ -146,7 +146,7 @@ $ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on nsim_print_stats_o
 Use `-on nsim_trace` and `-p nsim_trace-output=trace.txt` options to trace instructions (omit `nsim_trace-output` if you want to print trace log right into `stdout`):
 
 ```
-$ nsimdrv -on nsim_trace -p nsim_trace-output=trace.txt main.elf
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on nsim_trace -p nsim_trace-output=trace.txt main.elf
 $ head trace.txt
 
                 nSIM, Version: 2023.03 (Build: 002)
