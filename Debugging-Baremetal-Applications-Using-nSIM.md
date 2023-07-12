@@ -44,7 +44,7 @@ Use `-on cycles` to enable NCAM:
 $ nsimdrv -on cycles main.elf
 ```
 
-Use `-on nsim_trace` and `-p nsim_trace-output=trace.txt` options to trace instructions:
+Use `-on nsim_trace` and `-p nsim_trace-output=trace.txt` options to trace instructions (omit `nsim_trace-output` if you want to print trace log right into `stdout`):
 
 ```
 $ nsimdrv -on nsim_trace -p nsim_trace-output=trace.txt main.elf
