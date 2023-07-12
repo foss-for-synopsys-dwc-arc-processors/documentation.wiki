@@ -103,39 +103,7 @@ $ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on nsim_print_stats_o
  stw                  |                  302|                25.44
  nop                  |                  197|                16.60
  mov                  |                  128|                10.78
- ldw                  |                   64|                 5.39
- jcc_src2             |                   63|                 5.31
- br                   |                   63|                 5.31
- bcc                  |                   58|                 4.89
- add                  |                   36|                 3.03
- brcc                 |                   36|                 3.03
- std                  |                   35|                 2.95
- cmp                  |                   35|                 2.95
- ldd                  |                   23|                 1.94
- ldb                  |                   21|                 1.77
- tst                  |                   21|                 1.77
- sub                  |                   18|                 1.52
- sth                  |                   14|                 1.18
- rsub                 |                   11|                 0.93
- stb                  |                   10|                 0.84
- extw                 |                    6|                 0.51
- bmskn                |                    6|                 0.51
- ldh                  |                    6|                 0.51
- sr                   |                    5|                 0.42
- add2                 |                    4|                 0.34
- mov_f                |                    4|                 0.34
- asrm                 |                    3|                 0.25
- lr                   |                    3|                 0.25
- flag                 |                    2|                 0.17
- lpcc                 |                    2|                 0.17
- bset                 |                    2|                 0.17
- jcc_src1             |                    1|                 0.08
- bbit1                |                    1|                 0.08
- bbit0                |                    1|                 0.08
- aslm                 |                    1|                 0.08
- seteq                |                    1|                 0.08
- and_f                |                    1|                 0.08
- add_f                |                    1|                 0.08
+...
  neg                  |                    1|                 0.08
  div                  |                    1|                 0.08
 -------------------------------------------------------------------
