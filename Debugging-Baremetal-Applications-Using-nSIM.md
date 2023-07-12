@@ -44,7 +44,7 @@ Use `-on cycles` to enable NCAM:
 $ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles main.elf
 ```
 
-Print simulation statistics at the end of a simulation using `-on nsim_print_stats_on_exit` option:
+Use `-on nsim_print_stats_on_exit` option to print simulation statistics at the end of a simulation:
 
 ```
 $ nsimdrv -on cycles -on nsim_print_stats_on_exit main.elf
