@@ -43,6 +43,7 @@ In a separate build folder, configure QEMU. A common configuration follows:
             --enable-debug-tcg                       \ # for developers
             --enable-trace-backends=simple           \ # for developers
             --disable-plugins                        \ # for developers
+            --skip-meson                             \ # Do not run meson on every build
             --disable-werror                         \ # in case QEMU emits unexpected warnings
             --disable-pie                              # needed for older GCCs (like CentOS 7)
 ```
