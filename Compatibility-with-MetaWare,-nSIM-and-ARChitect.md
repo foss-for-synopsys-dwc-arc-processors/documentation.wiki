@@ -13,5 +13,9 @@
 
 | ARChitect | CCAC/MDB | nSIM | GCC |
 | --- | --- | --- | --- |
-| `-shift_option=0,1,2,3 -bitfield_option` | `-Xsa -Xbs` | `nsim_isa_shift_option=3` | `-mbarrel-shifter` |
-
+| `-shift_option=3 -bitfield_option` | `-Xsa -Xbs` | `nsim_isa_shift_option=3` | `-mbarrel-shifter` |
+| `-bitscan_option` | `-Xnorm` | `nsim_isa_bitscan_option=1` | `-mnorm` |
+| `-swap_option` | `-Xswap` | `nsim_isa_swap_option=1` | `-mswap` |
+| `-rgf_num_regs=16` | N/A | `nsim_isa_rgf_num_regs=16` | `-rf16` |
+| `-code_density_option` | `-Xcd` | `nsim_isa_code_density_option=2` | `-mcode-density` |
+| `-div_rem_option={1,2}` | `-Xdiv_rem` | `nsim_isa_div_rem_option={1,2}` | `-mdiv-rem` |
