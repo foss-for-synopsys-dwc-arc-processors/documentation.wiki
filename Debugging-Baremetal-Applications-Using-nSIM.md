@@ -47,8 +47,8 @@ $ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles main.elf
 Use `-on nsim_print_stats_on_exit` and `-on ncam_profiling` (this option enables more profiling counters) options to print simulation statistics at the end of a simulation:
 
 ```
-$ nsimdrv -on cycles -on ncam_profiling -on nsim_print_stats_on_exit main.elf
-$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles -on nsim_print_stats_on_exit -on ncam_profilin main.elf
+$ arc-elf32-gcc -mcpu=archs -specs=hl.specs main.c -o main.elf
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles -on ncam_profiling -on nsim_print_stats_on_exit main.elf
 <Main_Memory>
 -------------------------------------------------------------------
  Main Memory          |            Frequency|                    %
