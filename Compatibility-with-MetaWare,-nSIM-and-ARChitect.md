@@ -1,0 +1,10 @@
+# Choosing a Processor Family
+
+| Processor Family | CCAC/MDB | nSIM | GCC binary | GCC option |
+| --- | --- | --- | --- | --- |
+| ARC HS6x | `-arc64` | `-p nsim_isa_family=arc64` | `arc64-elf-gcc` | [`-mcpu=`  values for ARC HS6x](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Understanding-GCC%27s-Target-Specific-Options#values-of--mcpu-for-arc-hs5x-and-arc-hs6x-families) |
+| ARC HS5x | `-av3hs` | `-p nsim_isa_family=av3hs` | `arc64-elf-gcc` | [`-mcpu=`  values for ARC HS5x](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Understanding-GCC%27s-Target-Specific-Options#values-of--mcpu-for-arc-hs5x-and-arc-hs6x-families) |
+| ARC HS3x/4x | `-av2hs` | `-p nsim_isa_family=av2hs` | `arc-elf32-gcc` | [`-mcpu=`  values for ARC HS3x/4x](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Understanding-GCC%27s-Target-Specific-Options#values-of--mcpu-for-arc-hs3x-and-hs4x-families) |
+| ARC EM | `-av2em` | `-p nsim_isa_family=av2em` | `arc-elf32-gcc` | [`-mcpu=`  values for ARC EM](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Understanding-GCC%27s-Target-Specific-Options#values-of--mcpu-for-arc-em-family) |
+| ARC700 | `-a7` | `-p nsim_isa_family=a700` | `arc-elf32-gcc` | [`-mcpu=`  values for ARC700](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Understanding-GCC%27s-Target-Specific-Options#values-of--mcpu-for-arc-600-and-700-families) |
+| ARC600 | `-a6` | `-p nsim_isa_family={a600,a601}` | `arc-elf32-gcc` | [`-mcpu=`  values for ARC600](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Understanding-GCC%27s-Target-Specific-Options#values-of--mcpu-for-arc-600-and-700-families) |
