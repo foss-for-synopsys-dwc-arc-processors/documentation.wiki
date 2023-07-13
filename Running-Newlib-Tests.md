@@ -6,7 +6,7 @@ It might be useful to perform tests without having to build the entire toolchain
 
 The newlib tests are based on [dejagnu](https://www.gnu.org/software/dejagnu/) so it is expected that the framework is installed in your system.
 
-Depending on the simulator used (NSIM or [QEMU](https://github.com/foss-for-synopsys-dwc-arc-processors/qemu)) it is expected that the correct binaries are present in the PATH.
+Depending on the simulator used (nSIM or [QEMU](https://github.com/foss-for-synopsys-dwc-arc-processors/qemu)) it is expected that the correct binaries are present in the `PATH`.
 
 The most direct (manual) way to run the tests is to setup the local environment, include the necessary sources and binaries, and run using a site.exp file.
 A simple test procedure goes as follows:
