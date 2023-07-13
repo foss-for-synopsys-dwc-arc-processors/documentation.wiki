@@ -19,3 +19,4 @@
 | `-rgf_num_regs=16` | N/A | `nsim_isa_rgf_num_regs=16` | `-rf16` |
 | `-code_density_option` | `-Xcd` | `nsim_isa_code_density_option=2` | `-mcode-density` |
 | `-div_rem_option={1,2}` | `-Xdiv_rem` | `nsim_isa_div_rem_option={1,2}` | `-mdiv-rem` |
+| `-atomic_option` | `-Xatomic` | `nsim_isa_atomic_option=1` | `-matomic` |
