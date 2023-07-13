@@ -110,9 +110,9 @@ Here is a table which matches `-mfpu=` values to corresponding features for ARC 
 
 ## Multiplication Options for ARCv2
 
-Here is a table which matches `-mmpy=` values to corresponding features for ARC EM and ARC HS as they defined in ARChitect.
+Here is a table which matches `-mmpy-option=` values to corresponding features for ARC EM and ARC HS as they defined in ARChitect.
 
-| `-mcpu=` | Aliases | ARChitect option for ARC HS | ARChitect option for ARC EM |
+| `-mmpy-option=` | Aliases | ARChitect option for ARC HS | ARChitect option for ARC EM |
 | ---: | --- | --- | --- |
 | 0 | `none` | `-mpy_option=none` | `-mpy_option=none` |
 | 1 |  `w` | — | — |
