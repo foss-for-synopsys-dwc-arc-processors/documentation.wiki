@@ -21,4 +21,4 @@
 | `-div_rem_option={1,2}` | `-Xdiv_rem` | `nsim_isa_div_rem_option={1,2}` | `-mdiv-rem` |
 | `-atomic_option` | `-Xatomic` | `nsim_isa_atomic_option=1` | `-matomic` |
 | `-ll64_option` | `-Xll64` | `nsim_isa_ll64_option=64` | `-mll64` |
-| N/A | `-XUnaligned` | `nsim_isa_unaligned_option=1` | `-munaligned-access` |
+| N/A | `-Xunaligned` | `nsim_isa_unaligned_option=1` | `-munaligned-access` |
