@@ -90,7 +90,7 @@ $ arc-elf32-gcc -Q --target-help -mcpu=archs
 ...
 ```
 
-## Floating Point Options for ARCv2
+## Floating Point Options for ARC EM, HS3x and HS4x Families
 
 Here is a table which matches `-mfpu=` values to corresponding features for ARC EM and ARC HS as they defined in ARChitect.
 
@@ -109,7 +109,7 @@ Here is a table which matches `-mfpu=` values to corresponding features for ARC 
 | `fpuda_fma` | EM | On | — | — | On | On |
 | `fpuda_all` | EM | On | — | On | On | On |
 
-## Multiplication Options for ARCv2
+## Multiplication Options for ARC EM, HS3x and HS4x Families
 
 Here is a table which matches `-mmpy-option=` values to corresponding features for ARC EM and ARC HS as they defined in ARChitect.
 
@@ -125,6 +125,15 @@ Here is a table which matches `-mmpy-option=` values to corresponding features f
 | 7 | `plus_dmpy` | `-mpy_option=plus_dmpy` | — |
 | 8 | `plus_macd` | `-mpy_option=plus_macd` | — |
 | 9 | `plus_qmacw` | `-mpy_option=plus_qmacw` | — |
+
+## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
+
+| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
+| ------------ | -------- | ------- | -------- |
+| `hs5x`       | Y        | N/A     |          |
+| `hs58`       | Y        | N/A     | Y        |
+| `hs6x`       | Y        |         | N/A      |
+| `hs68`       | Y        | Y       | N/A      |
 
 ## Values of `-mcpu` for ARC HS3x and HS4x Families
 
@@ -188,15 +197,6 @@ and `em9d_nrg_fpusp`.
 It corresponds to the following ARC EM templates in ARChitect: `em4_dmips_fpuspdp` and `em4_dmips_fpuspdp_v3`.
 * `-mcpu=quarkse_em` is a configuration for ARC processor in Intel Quark SE chip. It enables additional floating
 point instructions which cannot be enable using a particular target option.
-
-## Values of `-mcpu` for ARC HS5x and ARC HS6x Families
-
-| `-mcpu=`     | `-msimd` | `-m128` | `-mll64` |
-| ------------ | -------- | ------- | -------- |
-| `hs5x`       | Y        | N/A     |          |
-| `hs58`       | Y        | N/A     | Y        |
-| `hs6x`       | Y        |         | N/A      |
-| `hs68`       | Y        | Y       | N/A      |
 
 ## Values of `-mcpu` for ARC 600 and 700 Families
 
