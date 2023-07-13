@@ -22,5 +22,5 @@
 | Atomic options | `-atomic_option` | `-Xatomic` | `nsim_isa_atomic_option=1` | `-matomic` |
 | 64-bit load and store | `-ll64_option` | `-Xll64` | `nsim_isa_ll64_option=64` | `-mll64` |
 | Unaligned access | N/A | `-Xunaligned` | `nsim_isa_unaligned_option=1` | `-munaligned-access` |
-| ARC 600 32x16 multiplication | | | `nsim_isa_mul32x16=1` | `-mmul32x16` |
+| ARC 600 32x16 multiplication | | `-Xmul32x16` | `nsim_isa_mul32x16=1` | `-mmul32x16` |
 | ARC 600 32x32 multiplication | | | `nsim_isa_mult32d=1` | `-mmul64` |
