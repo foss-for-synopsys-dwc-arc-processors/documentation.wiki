@@ -11,14 +11,15 @@
 
 # Configuration Options
 
-| ARChitect | CCAC/MDB | nSIM | GCC |
-| --- | --- | --- | --- |
-| `-shift_option=3 -bitfield_option` | `-Xsa -Xbs` | `nsim_isa_shift_option=3` | `-mbarrel-shifter` |
-| `-bitscan_option` | `-Xnorm` | `nsim_isa_bitscan_option=1` | `-mnorm` |
-| `-swap_option` | `-Xswap` | `nsim_isa_swap_option=1` | `-mswap` |
-| `-rgf_num_regs=16` | N/A | `nsim_isa_rgf_num_regs=16` | `-rf16` |
-| `-code_density_option` | `-Xcd` | `nsim_isa_code_density_option=2` | `-mcode-density` |
-| `-div_rem_option={1,2}` | `-Xdiv_rem` | `nsim_isa_div_rem_option={1,2}` | `-mdiv-rem` |
-| `-atomic_option` | `-Xatomic` | `nsim_isa_atomic_option=1` | `-matomic` |
-| `-ll64_option` | `-Xll64` | `nsim_isa_ll64_option=64` | `-mll64` |
-| N/A | `-Xunaligned` | `nsim_isa_unaligned_option=1` | `-munaligned-access` |
+| Description | ARChitect | CCAC/MDB | nSIM | GCC |
+| --- | --- | --- | --- | --- |
+| Shift options | `-shift_option=3 -bitfield_option` | `-Xsa -Xbs` | `nsim_isa_shift_option=3` | `-mbarrel-shifter` |
+| Bitscan options | `-bitscan_option` | `-Xnorm` | `nsim_isa_bitscan_option=1` | `-mnorm` |
+| Swap options | `-swap_option` | `-Xswap` | `nsim_isa_swap_option=1` | `-mswap` |
+| 16 register file | `-rgf_num_regs=16` | N/A | `nsim_isa_rgf_num_regs=16` | `-rf16` |
+| Code density options | `-code_density_option` | `-Xcd` | `nsim_isa_code_density_option=2` | `-mcode-density` |
+| DIV/REM options | `-div_rem_option={1,2}` | `-Xdiv_rem` | `nsim_isa_div_rem_option={1,2}` | `-mdiv-rem` |
+| Atomic options | `-atomic_option` | `-Xatomic` | `nsim_isa_atomic_option=1` | `-matomic` |
+| 64-bit load and store | `-ll64_option` | `-Xll64` | `nsim_isa_ll64_option=64` | `-mll64` |
+| Unaligned access | N/A | `-Xunaligned` | `nsim_isa_unaligned_option=1` | `-munaligned-access` |
+| ARC 600 XMAC 32x16 options | | | `nsim_isa_mul32x16={0,1}` | `-mmul32x16` |
