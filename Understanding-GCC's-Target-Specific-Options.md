@@ -49,6 +49,7 @@ Here is a comparison table for all ARCv1 and ARCv2 CPU families.
 | `-mea` | — | — | Yes | — |
 | `-mmul64` | — | — | — | Yes |
 | `-mmul32x16` | — | — | — | Yes |
+| `-munaligned-access` | | | | |
 
 You can find a short description for all target options using `--target-help` option. For example:
 
