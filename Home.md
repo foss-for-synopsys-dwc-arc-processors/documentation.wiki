@@ -17,6 +17,7 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 * [[Synopsys ARC Processors and GNU Toolchains for Them]]
 * [[Understanding GCC's Target Specific Options]]
+* [[Compatibility with MetaWare, nSIM and ARChitect]]
 
 # Debugging Baremetal Applications on Simulators
 
