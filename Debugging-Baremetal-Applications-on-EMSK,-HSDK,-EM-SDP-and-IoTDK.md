@@ -1,3 +1,7 @@
+# Getting Started with OpenOCD
+
+Follow a [corresponding manual](OpenOCD-Getting-Started-Manual) to obtain and configure OpenOCD:.
+
 # Connecting Using UART
 
 Connecting a board to the host computer allows you using a serial port terminal for interacting with the board.
