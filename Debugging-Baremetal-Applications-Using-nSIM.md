@@ -48,7 +48,8 @@ Use `-on nsim_print_stats_on_exit` and `-on ncam_profiling` (this option enables
 
 ```
 $ arc-elf32-gcc -mcpu=archs -specs=hl.specs main.c -o main.elf
-$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles -on ncam_profiling -on nsim_print_stats_on_exit main.elf
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles -on ncam_profiling \
+          -on nsim_print_stats_on_exit main.elf
 <Main_Memory>
 -------------------------------------------------------------------
  Main Memory          |            Frequency|                    %
@@ -146,7 +147,8 @@ $ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on cycles -on ncam_pr
 Use `-on nsim_trace` and `-p nsim_trace-output=trace.txt` options to trace instructions (omit `nsim_trace-output` if you want to print trace log right into `stdout`):
 
 ```
-$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on nsim_trace -p nsim_trace-output=trace.txt main.elf
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -on nsim_trace \
+          -p nsim_trace-output=trace.txt main.elf
 $ head trace.txt
 
                 nSIM, Version: 2023.03 (Build: 002)
