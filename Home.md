@@ -35,7 +35,7 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 # Building and Running Linux
 
-You can find all guides and documentation regarding Linux on a corresponding page:
+You can find all guides and documentation related to Linux on the corresponding page:
 
 * [ARC Linux Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki)
 
