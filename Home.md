@@ -29,9 +29,8 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 * [[Memory Maps and Linker Scripts]]
 * [[OpenOCD Getting Started Manual]]
-* [[Debugging Baremetal Applications on Development Platforms]]
-* [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
-* [[Debugging Baremetal Applications on AXS SDP (Ashling Opella-XD)]]
+* [[Debugging Baremetal Applications on EMSK, HSDK, EM SDP and IoTDK]]
+* [[Debugging Baremetal Applications on AXS SDP]]
 
 # Building and Running Linux
 
