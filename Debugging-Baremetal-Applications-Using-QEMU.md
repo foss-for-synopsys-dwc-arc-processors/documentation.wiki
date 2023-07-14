@@ -196,5 +196,3 @@ qemu-system-arc -M arc-sim -cpu hs5x -monitor none -display none -nographic \
 qemu-system-arc64 -M arc-sim -cpu hs6x -monitor none -display none -nographic \
                   -no-reboot -serial stdio -kernel main.elf
 ```
-
-# Running Linux
