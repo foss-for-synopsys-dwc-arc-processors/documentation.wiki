@@ -56,11 +56,11 @@ Then build it (we use `-specs=nosys.specs` if input/output operations are not ne
 arc-elf32-gcc -mcpu=archs -specs=nosys.specs -g main.c -o main.elf
 ```
 
-Start a GDB server with default port 1234:
+Start a GDB server in port 1234 (this is the default port, so we could use the alias -s instead of -gdb tcp::1234):
 
 ```bash
 qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic -no-reboot \
-                -s -S -kernel main.elf
+                -gdb tcp::1234 -S -kernel main.elf
 ```
 
 Debug the application:
@@ -94,7 +94,7 @@ Breakpoint 1, main () at main.c:3
 
 # Using a Socket Instead of Port
 
-If port 1234 is busy then you can connect to the GDB server using a socket.
+If known ports are busy then you can connect to the GDB server using a socket.
 Expose GDB server through socket instead of port
 
 ```bash
