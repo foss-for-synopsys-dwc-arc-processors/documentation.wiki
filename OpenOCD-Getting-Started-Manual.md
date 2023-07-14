@@ -5,6 +5,8 @@
    Digilent HS3 hasn't been tested with OpenOCD for ARC.
 2. There is NO Flash support in ARC OpenOCD.
 
+# Install WinUSB on Windows
+
 # Building OpenOCD for Linux
 
 Install prerequisites for Ubuntu:
