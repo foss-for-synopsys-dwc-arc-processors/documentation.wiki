@@ -27,7 +27,6 @@ Here is a list of all the documentation pages scattered across all repositories:
 # Debugging Baremetal Applications on Hardware Platforms
 
 * [[Memory Maps and Linker Scripts]]
-* [[Using OpenOCD for Debugging Applications]]
 * [[OpenOCD Getting Started Manual]]
 * [[Debugging Baremetal Applications on Development Platforms]]
 * [[Debugging Baremetal Applications on AXS SDP (OpenOCD)]]
