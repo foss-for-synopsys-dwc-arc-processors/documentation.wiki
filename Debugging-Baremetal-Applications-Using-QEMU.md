@@ -56,7 +56,7 @@ Then build it (we use `-specs=nosys.specs` if input/output operations are not ne
 arc-elf32-gcc -mcpu=archs -specs=nosys.specs -g main.c -o main.elf
 ```
 
-Start a GDB server in port 1234 (this is the default port, so we could use the alias -s instead of -gdb tcp::1234):
+Start a GDB server in port 1234 (this is the default port, so we could use the alias `-s` instead of `-gdb tcp::1234`):
 
 ```bash
 qemu-system-arc -M arc-sim -cpu archs -monitor none -display none -nographic -no-reboot \
