@@ -67,7 +67,8 @@ The final configuration file is saved in `.config` file.
 
 # Building Linux
 
-Build an image using `make`:
+Buildroot with default configurations, which are mentioned above, downloads all necessary sources for Linux, toolchain and packages and
+builds Linux kernel, filesystem packages and toolchain in a proper way. You can build an image using `make`:
 
 ```
 $ make
