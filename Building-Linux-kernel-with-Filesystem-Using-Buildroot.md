@@ -98,4 +98,13 @@ For example, for `snps_archs38_hsdk_defconfig` configuration you will find much 
 images (consider reading a guide about building Linux for HSDK for more details):
 
 ```
+$ ls -1 output/images
+boot.vfat
+rootfs.ext2
+rootfs.ext4
+sdcard.img
+u-boot
+u-boot.bin
+uImage
+uboot-env.bin
 ```
