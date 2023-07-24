@@ -9,7 +9,7 @@ $ cd buildroot
 ```
 
 Upstream Buildroot does not support ARCv3 families. If you are going to build Linux for ARCv3 then
-consider using a dedicated Git repository with patches for support of ARC HS5x and ARC HS6x:
+consider using a separate Synopsys repository with patches for support of ARC HS5x and ARC HS6x:
 
 ```shell
 $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot
