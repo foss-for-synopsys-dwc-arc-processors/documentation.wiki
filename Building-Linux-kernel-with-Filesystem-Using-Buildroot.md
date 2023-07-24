@@ -67,10 +67,35 @@ The final configuration file is saved in `.config` file.
 
 # Building Linux
 
-Buildroot with default configurations, which are mentioned above, downloads all necessary sources for Linux, toolchain and packages and
-builds Linux kernel, filesystem packages and toolchain in a proper way. You can build an image using `make`:
+Buildroot with default configurations, which are mentioned above, builds Linux images
+in this sequence:
+
+1. Download sources for a toolchain and build it.
+2. Download sources for packages, build them using the toolchain and put them
+in a filesystem image (`rootfs`).
+3. Download sources for a Linux kernel and build it using the toolchain.
+4. Link the Linux kernel against `rootfs` (`vmlinux`) or save it separately from `rootfs` (`bzImage` or `uImage`).
+Whether `rootfs` is linked against  Linux kernel or not depends on a particular configuration. For example,
+`snps_archs38_hsdk_defconfig` configuration doesn't link `rootfs` against Linux kernel.
+
+You can build images using `make`:
 
 ```
 $ make
 ```
 
+By default, Buildroot builds everything in `output` directory. Images are placed in
+`output/images` directory. For `snps_archs38_haps_defconfig` configuration you will find
+a couple of filesystem images (`rootfs.cpio` and `rootfs.tar`) and `vmlinux` - a kernel
+with the filesystem included:
+
+```
+$ ls output/images
+rootfs.cpio  rootfs.tar  vmlinux
+```
+
+For example, for `snps_archs38_hsdk_defconfig` configuration you will find much more
+images (consider reading a guide about building Linux for HSDK for more details):
+
+```
+```
