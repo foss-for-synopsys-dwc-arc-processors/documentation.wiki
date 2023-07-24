@@ -42,3 +42,34 @@ Here is a short description of each configuration:
 * `snps_archs38_haps_defconfig` - A configuration for ARC HS3x/4x in ZeBU, HAPS, nSIM or QEMU.
 * `snps_archs38_hsdk_defconfig` - A configuration for ARC HS3x/4x on HSDK and HSDK 4xD development boards.
 This configuration builds images for running Linux using U-Boot.
+
+# Configuring Filesystem and Kernel
+
+You can select a predefined configuration this way:
+
+```
+$ make snps_archs38_haps_defconfig
+```
+
+You can manually tune filesystem's configuration this way:
+
+```
+$ make menuconfig
+```
+
+Also, you can configure kernel's options this way:
+
+```
+$ make linux-menuconfig
+```
+
+The final configuration file is saved in `.config` file.
+
+# Building Linux
+
+Build an image using `make`:
+
+```
+$ make
+```
+
