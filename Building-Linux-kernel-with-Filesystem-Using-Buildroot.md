@@ -20,8 +20,8 @@ $ cd buildroot
 
 Buildroot uses configuration files (`defconfig`s) for configuring a root filesystem,
 a toolchain, a Linux kernel, etc. Buildroot comes with a number of existing predefined
-configurations which may be found in `config` directory. Use `list-defconfigs` to list
-all available configurations:
+configurations which may be found in `config` directory. Use `make list-defconfigs` command
+to list all available configurations:
 
 ```
 $ make list-defconfigs | grep snps
