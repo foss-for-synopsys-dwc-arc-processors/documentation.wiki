@@ -258,7 +258,6 @@ BR2_TOOLCHAIN_EXTERNAL_HAS_SSP=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=n
 BR2_TOOLCHAIN_EXTERNAL_GCC_12=y
-BR2_PACKAGE_LINUX_TOOLS_PERF=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 ```
 
@@ -310,7 +309,7 @@ nsimdrv -propsfile hs5x.props images/loader
 
 # Building and Running a Kernel for ARC HS6x with glibc
 
-We use `haps_hs6x` configuration file for the Linux kernel - it corresponds to
+We use `haps_arc64` configuration file for the Linux kernel - it corresponds to
 a single core (UP) configuration. Here is a corresponding configuration file for Buildroot:
 
 ```shell
@@ -337,8 +336,6 @@ BR2_TOOLCHAIN_EXTERNAL_HAS_SSP=y
 BR2_TOOLCHAIN_EXTERNAL_CXX=y
 BR2_TOOLCHAIN_EXTERNAL_INET_RPC=n
 BR2_TOOLCHAIN_EXTERNAL_GCC_12=y
-BR2_PACKAGE_LINUX_TOOLS_PERF=y
-BR2_PACKAGE_ELFUTILS=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 ```
 
@@ -377,7 +374,6 @@ nsim_isa_fp_hp_option=1
 nsim_isa_fp_vec_option=1
 nsim_isa_fp_wide_option=1
 ```
-
 
 Then run the image using nSIM:
 
