@@ -24,7 +24,7 @@ By default, Buildroot builds a Linux toolchain for ARC from scratch and may use 
 GCC, Binutils, etc. If you want to use the latest available toolchain for ARC processors, then consider using
 prebuilt components from [official releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
 
-An example for toolchain for ARC HS3x/4x with glibc library:
+In addition to the default values, select this options for the toolchain for ARC HS3x/4x with glibc library:
 
 ```
 Toolchain -> Toolchain type -> (X) External toolchain
@@ -34,5 +34,6 @@ Toolchain URL -> https://github.com/foss-for-synopsys-dwc-arc-processors/toolcha
 External toolchain gcc version -> (X) 12.x
 External toolchain kernel headers series -> (X) 5.16.x
 External toolchain C library -> (X) glibc
-[X] Toolchain has C++ support
+[X] Toolchain has C++ support?
+[X] Toolchain has Fortran support?
 ```
