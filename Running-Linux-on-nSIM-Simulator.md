@@ -185,6 +185,7 @@ Before running the image using nSIM create a corresponding configuration file `a
 (use `nsim_fast=1` option if you have nSIM Pro license):
 
 ```
+nsim_fast=0
 nsim_isa_family=a700
 nsim_isa_atomic_option=1
 nsim_mmu=3
