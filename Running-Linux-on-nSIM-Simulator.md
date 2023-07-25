@@ -26,8 +26,6 @@ Here is a table of toolchains, which are used in this guide:
 | ARC HS 3x/4x | glibc | `/tools/toolchains/arc-linux-gnu` |
 | ARC 700 | uClibc-ng | `/tools/toolchains/arc700-linux-uclibc` |
 
-Ensure, that y
-
 # Building and Running a Kernel for ARC HS 3x/4x with glibc
 
 We a going to use the latest Synopsys' development branch of the Linux kernel.
@@ -60,3 +58,35 @@ Build a Linux image:
 $ make -C .. O=$(pwd) defconfig DEFCONFIG=build/defconfig
 $ make
 ```
+
+Before running the image using nSIM create a corresponding configuration file `hs4x.props`
+(use `nsim_fast=1` option if you have nSIM Pro license):
+
+```
+nsim_fast=0
+nsim_isa_family=av2hs
+nsim_isa_core=1
+nsim_isa_atomic_option=1
+nsim_isa_ll64_option=1
+nsim_isa_mpy_option=9
+nsim_isa_div_rem_option=2
+nsim_isa_sat=1
+nsim_isa_code_density_option=2
+nsim_isa_enable_timer_0=1
+nsim_isa_enable_timer_1=1
+nsim_isa_rtc_option=1
+icache=65536,64,4,0
+dcache=65536,64,2,0
+mmu_version=4
+mmu_pagesize=8192
+nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24
+nsim_isa_number_of_interrupts=32
+nsim_isa_number_of_external_interrupts=32
+```
+
+Then run the image using nSIM:
+
+```
+nsimdrv -propsfile hs4x.props images/vmlinux
+```
+
