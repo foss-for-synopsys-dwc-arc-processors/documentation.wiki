@@ -17,3 +17,22 @@ $ make -C .. O=$(pwd) snps_archs38_haps_defconfig
 Option `-C ..` points to Buildroot sources tree and `O=$(pwd)` passes an output directory's path to `make`.
 Note that if you use relative paths in Buildroot configuration options, then they are relative to Buildroot's
 sources tree, but not to build directory.
+
+# Selecting a Prebuilt Toolchain
+
+By default, Buildroot builds a Linux toolchain for ARC from scratch and may use relatively old sources for tools like
+GCC, Binutils, etc. If you want to use the latest available toolchain for ARC processors, then consider using
+prebuilt components from [official releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
+
+An example for glibc toolchain for ARC HS:
+
+```
+Toolchain -> Toolchain type -> (X) External toolchain
+Toolchain -> (X) Custom toolchain
+Toolchain origin -> (X) Toolchain to be downloaded and installed
+Toolchain URL -> https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_glibc_le_archs_linux_install.tar.gz
+External toolchain gcc version -> (X) 12.x
+External toolchain kernel headers series -> (X) 5.16.x
+External toolchain C library -> (X) glibc
+[X] Toolchain has C++ support
+```
