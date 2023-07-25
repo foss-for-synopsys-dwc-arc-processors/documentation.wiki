@@ -39,3 +39,18 @@ External toolchain C library -> (X) glibc
 [X] Toolchain has C++ support?
 [X] Toolchain has Fortran support?
 ```
+
+Additional options for the toolchain for ARC HS3x/4x with uClibc library (2023.03 release):
+
+```
+Toolchain -> Toolchain type -> (X) External toolchain
+Toolchain -> (X) Custom toolchain
+Toolchain origin -> (X) Toolchain to be downloaded and installed
+Toolchain URL -> https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_uclibc_le_archs_linux_install.tar.gz
+External toolchain gcc version -> (X) 12.x
+External toolchain kernel headers series -> (X) 5.16.x
+External toolchain C library -> (X) uClibc/uClibc-ng
+[X] Toolchain has locale support?
+[X] Toolchain has C++ support?
+[X] Toolchain has Fortran support?
+```
