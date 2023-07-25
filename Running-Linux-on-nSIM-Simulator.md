@@ -173,3 +173,49 @@ BR2_LINUX_KERNEL_DEFCONFIG="nsim_700"
 BR2_LINUX_KERNEL_VMLINUX=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 ```
+
+Build a Linux image:
+
+```shell
+$ make -C .. O=$(pwd) defconfig DEFCONFIG=build/defconfig
+$ make
+```
+
+Before running the image using nSIM create a corresponding configuration file `arc700.props`
+(use `nsim_fast=1` option if you have nSIM Pro license):
+
+```
+nsim_isa_family=a700
+nsim_isa_atomic_option=1
+nsim_mmu=3
+icache=32768,64,2,0
+dcache=32768,64,4,0
+nsim_isa_dpfp=none
+nsim_isa_shift_option=2
+nsim_isa_swap_option=1
+nsim_isa_bitscan_option=1
+nsim_isa_sat=1
+nsim_isa_mpy32=1
+nsim_isa_enable_timer_0=1
+nsim_isa_enable_timer_1=1
+nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24
+isa_counters=1
+nsim_isa_pct_counters=8
+nsim_isa_pct_size=48
+```
+
+Then run the image using nSIM:
+
+```
+nsimdrv -propsfile arc700.props images/vmlinux
+```
+
+Also, you can run the images without a property file:
+
+```
+nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,64,2,0 \
+        -prop=dcache=32768,64,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 \
+        -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 \
+        -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 -prop=isa_counters=1 \
+        -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 vmlinux
+```
