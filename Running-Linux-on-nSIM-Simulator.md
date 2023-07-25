@@ -1,3 +1,7 @@
+# Table of Content
+
+* [Building and Running a Kernel for ARC HS 3x/4x with glibc](#building-and-running-a-kernel-for-arc-hs-3x4x-with-glibc)
+
 # Prerequisites
 
 Clone a repository and create a build directory:
