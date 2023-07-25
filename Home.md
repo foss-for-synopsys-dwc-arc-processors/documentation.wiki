@@ -39,8 +39,10 @@ You can find all guides and documentation related to Linux on the corresponding 
 * [ARC Linux Wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki)
 
 * [[Building Linux kernel with Filesystem Using Buildroot]]
-* [[Running Linux using nSIM and QEMU]]
 * [[Configuring Buildroot]]
+* [[Building Linux kernel and Filesystem Separately]]
+* [[Running Linux on nSIM Simulator]]
+* [[Running Linux on QEMU Simulator]]
 
 # Eclipse IDE
 
