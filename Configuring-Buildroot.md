@@ -20,6 +20,10 @@ sources tree, but not to build directory.
 
 # Selecting a Prebuilt Toolchain
 
+> ℹ️ Each release of a toolchain may demand a specific set of options which must be selected/deselected manually.
+> It happens, because when a custom toolchain is selected, Buildroot cannot detect toolchain's features automatically.
+> Follow Buildroot's error messages for details.
+
 By default, Buildroot builds a Linux toolchain for ARC from scratch and may use relatively old sources for tools like
 GCC, Binutils, etc. If you want to use the latest available toolchain for ARC processors, then consider using
 prebuilt components from [official releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
