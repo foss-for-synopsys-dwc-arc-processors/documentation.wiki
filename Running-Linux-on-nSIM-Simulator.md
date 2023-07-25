@@ -29,7 +29,7 @@ Here is a table of toolchains, which are used in this guide:
 # Building and Running a Kernel for ARC HS 3x/4x with glibc
 
 We a going to use the latest Synopsys' development branch of the Linux kernel.
-Also, we choose `hasp_hs` configuration file for the Linux kernel - it corresponds to
+Also, we use `hasp_hs` configuration file for the Linux kernel - it corresponds to
 a single core (UP) configuration. Save a custom configuration file in `build/defconfig`:
 
 ```shell
@@ -134,3 +134,29 @@ zebu_hs login:
 ```
 
 Username is `root` without a password. To halt target system issue `halt` command.
+
+# Building and Running a Kernel for ARC 770 with uClibc-ng
+
+We use `nsim_700` configuration file for the Linux kernel - it corresponds to
+a single core (UP) configuration. Here is a corresponding configuration file for Buildroot:
+
+```shell
+BR2_arcle=y
+BR2_arc770d=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
+BR2_TOOLCHAIN_EXTERNAL_DOWNLOAD=y
+BR2_TOOLCHAIN_EXTERNAL_PATH="/tools/toolchains/arc700-linux-uclibc"
+BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
+BR2_TOOLCHAIN_EXTERNAL_HAS_SSP=y
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_5_16=y
+BR2_GCC_VERSION_12_X=y
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_GIT=y
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc64"
+BR2_LINUX_KERNEL_DEFCONFIG="nsim_700"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+```
