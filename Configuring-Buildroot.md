@@ -51,6 +51,7 @@ External toolchain gcc version -> (X) 12.x
 External toolchain kernel headers series -> (X) 5.16.x
 External toolchain C library -> (X) uClibc/uClibc-ng
 [X] Toolchain has locale support?
+[ ] Toolchain has RPC support?
 [X] Toolchain has C++ support?
 [X] Toolchain has Fortran support?
 ```
