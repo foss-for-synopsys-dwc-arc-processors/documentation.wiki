@@ -269,7 +269,7 @@ $ make -C .. O=$(pwd) defconfig DEFCONFIG=build/defconfig
 $ make
 ```
 
-Before running the image using nSIM create a corresponding configuration file `hs58.props`
+Before running the image using nSIM create a corresponding configuration file `hs5x.props`
 (use `nsim_fast=1` option if you have nSIM Pro license):
 
 ```
@@ -306,4 +306,81 @@ Then run the image using nSIM:
 
 ```
 nsimdrv -propsfile hs5x.props images/loader
+```
+
+# Building and Running a Kernel for ARC HS6x with glibc
+
+We use `haps_hs6x` configuration file for the Linux kernel - it corresponds to
+a single core (UP) configuration. Here is a corresponding configuration file for Buildroot:
+
+```shell
+BR2_arcle=y
+BR2_arc64=y
+# BR2_STRIP_strip is not set
+BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_5_16=y
+BR2_ROOTFS_POST_IMAGE_SCRIPT="board/synopsys/arc64/post-image.sh"
+BR2_ROOTFS_POST_SCRIPT_ARGS="$(LINUX_DIR)"
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_GIT=y
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc64"
+BR2_LINUX_KERNEL_DEFCONFIG="haps_arc64"
+BR2_LINUX_KERNEL_IMAGE_TARGET_CUSTOM=y
+BR2_LINUX_KERNEL_IMAGE_TARGET_NAME="loader"
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM_GLIBC=y
+BR2_TOOLCHAIN_EXTERNAL_PATH="/tools/toolchains/arc64-linux-glibc"
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_5_16=y
+BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
+BR2_TOOLCHAIN_EXTERNAL_HAS_SSP=y
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+BR2_TOOLCHAIN_EXTERNAL_INET_RPC=n
+BR2_TOOLCHAIN_EXTERNAL_GCC_12=y
+BR2_PACKAGE_LINUX_TOOLS_PERF=y
+BR2_PACKAGE_ELFUTILS=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+```
+
+Before running the image using nSIM create a corresponding configuration file `hs6x.props`
+(use `nsim_fast=1` option if you have nSIM Pro license):
+
+```
+nsim_fast=0
+nsim_isa_dual_issue_option=1
+nsim_isa_has_hw_pf=1
+nsim_isa_m128_option=1
+nsim_isa_has_hw_pf=1
+nsim_isa_vec64=1
+nsim_isa_family=arc64
+nsim_isa_enable_timer_0=1
+nsim_isa_enable_timer_1=1
+nsim_isa_rtc_option=1
+nsim_isa_addr_size=64
+nsim_isa_pc_size=64
+icache=16384,64,4,o
+dcache=16384,64,4,o
+mmu_version=16
+mmu_pagesize=4096
+mmu_address_space=48
+nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24
+nsim_isa_mpy_option=9
+nsim_isa_mpy64=1
+nsim_isa_div64_option=1
+nsim_isa_div_rem_option=2
+nsim_isa_atomic_option=2
+nsim_isa_has_fp=1
+nsim_isa_fp_dds_option=1
+nsim_isa_fp_div_option=1
+nsim_isa_fp_dp_option=1
+nsim_isa_fp_hp_option=1
+nsim_isa_fp_vec_option=1
+nsim_isa_fp_wide_option=1
+```
+
+
+Then run the image using nSIM:
+
+```
+nsimdrv -propsfile hs6x.props images/loader
 ```
