@@ -127,3 +127,18 @@ $ make defconfig DEFCONFIG=/home/user/buildroot/my_defconfig
 # Using a relative path (it's always relative to Buildroot's source tree)
 $ make defconfig DEFCONFIG=my_defconfig
 ```
+
+# Using Overlays
+
+If you want to place addition files and directories in `rootfs`, then you can
+use `BR2_ROOTFS_OVERLAY=<path>` parameter: it contains a path to the a directory
+with files and directories which will be placed in the final filesystem image.
+
+You can select it in a configuration menu:
+
+```
+System configuration -> Root filesystem overlay directories -> overlay
+```
+
+Also you can achieve the same result by placing all necessary files and directories in `output/target`
+(or just `target` if you build in a separate directory) directory and rebuilding images using `make`.
