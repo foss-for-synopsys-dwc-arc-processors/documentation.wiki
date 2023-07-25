@@ -230,6 +230,10 @@ nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu
 
 # Building and Running a Kernel for ARC HS5x with uClibc-ng
 
+> ℹ️ Linux kernels for ARCv3 are loaded differently in comparison to kernels for ARCv1 and ARCv2.
+> Kernels for ARCv3 are always loaded from a physical address `0x0` instead of `0x80000000`.
+> A custom `loader` image is generated to distinguish it from a default `vmlinux`
+> (`vmlinux` uses `0x80000000` as a starting address in physical and virtual spaces.
 
 We use `haps_hs5x` configuration file for the Linux kernel - it corresponds to
 a single core (UP) configuration. Here is a corresponding configuration file for Buildroot:
