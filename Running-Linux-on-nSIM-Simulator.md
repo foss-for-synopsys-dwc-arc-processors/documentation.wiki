@@ -104,3 +104,34 @@ Then run the image using nSIM:
 nsimdrv -propsfile hs4x.props images/vmlinux
 ```
 
+You will see an kernel's initialization output:
+
+```
+$ nsimdrv -propsfile hs4x.props images/vmlinux
+Console now belongs to UART, hit CRTL-] to return to simulator.
+Linux version 5.16.0 (ykolerov@SNPS-HRlPxd6IgG) (arc-linux-gcc (ARC HS GNU/Linux glibc toolchain - build 1360) 12.2.1 20230306, GNU ld (ARC HS GNU/Linux glibc toolchain - build 1360) 2.40.50.20230314) #2 PREEMPT Tue Jul 25 18:27:27 +04 2023
+Memory @ 80000000 [1024M]
+Memory @ 100000000 [1024M] Not used
+OF: fdt: Machine model: snps,zebu_hs
+earlycon: uart8250 at MMIO32 0xf0000000 (options '115200n8')
+printk: bootconsole [uart8250] enabled
+
+IDENTITY        : ARCVER [0x53] ARCNUM [0x0] CHIPID [0xffff]
+processor [0]   : HS38 R3.0 (ARCv2 ISA)
+ISA Extn        : atomic ll64 unalign mpy[opt 9] div_rem   FPU: sp dp
+BPU             : partial match, cache:2048, Predict Table:16384 Return stk: 8
+MMU [v4]        : 8k/2M, swalk 2 lvl, JTLB 128x4, uDTLB 8, uITLB 4
+I-Cache         : 32K, 4way/set, 64B Line, VIPT
+D-Cache         : 16K, 2way/set, 64B Line, PIPT
+Peripherals     : 0xc0000000
+Timers          : Timer0 Timer1 RTC [UP 64-bit]
+Vector Table    : 0x80000000 [64-bit]
+DEBUG           : ActionPoint 4/full
+
+...
+
+Welcome to the HAPS Development Platform
+zebu_hs login:
+```
+
+Username is `root` without a password. To halt target system issue `halt` command.
