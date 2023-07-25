@@ -107,7 +107,6 @@ nsimdrv -propsfile hs4x.props images/vmlinux
 You will see an kernel's initialization output:
 
 ```
-$ nsimdrv -propsfile hs4x.props images/vmlinux
 Console now belongs to UART, hit CRTL-] to return to simulator.
 Linux version 5.16.0 (ykolerov@SNPS-HRlPxd6IgG) (arc-linux-gcc (ARC HS GNU/Linux glibc toolchain - build 1360) 12.2.1 20230306, GNU ld (ARC HS GNU/Linux glibc toolchain - build 1360) 2.40.50.20230314) #2 PREEMPT Tue Jul 25 18:27:27 +04 2023
 Memory @ 80000000 [1024M]
