@@ -18,6 +18,14 @@ Option `-C ..` points to Buildroot sources tree and `O=$(pwd)` passes an output 
 Note that if you use relative paths in Buildroot configuration options, then they are relative to Buildroot's
 sources tree, but not to build directory.
 
+# Selection a Big Endian Configuration
+
+Select this option in a configuration menu:
+
+```
+Target options -> Target Architecture -> (X) ARC (big endian)
+```
+
 # Selecting a Prebuilt Toolchain
 
 > ℹ️ Each release of a toolchain may demand a specific set of options which must be selected/deselected manually.
