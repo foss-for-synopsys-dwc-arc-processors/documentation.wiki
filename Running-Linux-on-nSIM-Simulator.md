@@ -1,6 +1,9 @@
 # Table of Content
 
 * [Building and Running a Kernel for ARC HS 3x/4x with glibc](#building-and-running-a-kernel-for-arc-hs-3x4x-with-glibc)
+* [Building and Running a Kernel for ARC 770 with uClibc-ng](#building-and-running-a-kernel-for-arc-770-with-uclibc-ng)
+* [Building and Running a Kernel for ARC HS5x with uClibc-ng](#building-and-running-a-kernel-for-arc-hs5x-with-uclibc-ng)
+* [Building and Running a Kernel for ARC HS6x with glibc](#building-and-running-a-kernel-for-arc-hs6x-with-glibc)
 
 # Prerequisites
 
@@ -225,7 +228,7 @@ nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu
         -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 vmlinux
 ```
 
-# Building and Running a Kernel for ARC HS58 with uClibc-ng
+# Building and Running a Kernel for ARC HS5x with uClibc-ng
 
 
 We use `haps_hs5x` configuration file for the Linux kernel - it corresponds to
