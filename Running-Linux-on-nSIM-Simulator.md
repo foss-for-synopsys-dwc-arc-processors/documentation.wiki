@@ -53,3 +53,10 @@ BR2_LINUX_KERNEL_DEFCONFIG="haps_hs"
 BR2_LINUX_KERNEL_VMLINUX=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 ```
+
+Build a Linux image:
+
+```shell
+$ make -C .. O=$(pwd) defconfig DEFCONFIG=build/defconfig
+$ make
+```
