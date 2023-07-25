@@ -67,3 +67,11 @@ External toolchain C library -> (X) uClibc/uClibc-ng
 [X] Toolchain has C++ support?
 [X] Toolchain has Fortran support?
 ```
+
+# Selecting a Preinstalled Toolchain
+
+A procedure is the same as for selecting a prebuilt toolchain except just one option:
+
+```
+Toolchain origin -> (X) Pre-installed toolchain
+```
