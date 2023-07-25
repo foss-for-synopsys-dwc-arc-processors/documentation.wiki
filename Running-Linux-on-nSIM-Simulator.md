@@ -21,7 +21,7 @@ $ mkdir buildroot/build
 $ cd buildroot/build
 ```
 
-In this guide we suppose that a toolchain is preinstalled in `/tools/toolchains`. Also,
+In this guide we suppose that a toolchain is preinstalled in `/tools/toolchains` (2023.03 release). Also,
 only a limited set of all available toolchains is considered. All releases may be downloaded
 from [the official releases page](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases).
 Here is a table of toolchains, which are used in this guide:
