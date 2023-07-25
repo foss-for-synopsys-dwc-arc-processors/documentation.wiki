@@ -5,7 +5,7 @@ for Synopsys ARC processors. Consider reading [the Buildroot user manual](https:
 
 # Building in a Separate Directory
 
-It's a good practice to build Linux images using Buildroot out of main sources tree:
+It's a good practice to build Linux images using Buildroot out of main source tree:
 
 ```shell
 $ git clone https://git.busybox.net/buildroot
@@ -14,9 +14,9 @@ $ cd buildroot/build
 $ make -C .. O=$(pwd) snps_archs38_haps_defconfig
 ```
 
-Option `-C ..` points to Buildroot sources tree and `O=$(pwd)` passes an output directory's path to `make`.
+Option `-C ..` points to Buildroot source tree and `O=$(pwd)` passes an output directory's path to `make`.
 Note that if you use relative paths in Buildroot configuration options, then they are relative to Buildroot's
-sources tree, but not to build directory.
+source tree, but not to build directory.
 
 # Selection a Big Endian Configuration
 
@@ -74,4 +74,56 @@ A procedure is the same as for selecting a prebuilt toolchain except just one op
 
 ```
 Toolchain origin -> (X) Pre-installed toolchain
+```
+
+# Creating a Custom Configuration File
+
+You can use `make savedefconfig` to save a current configuration to a configuration file.
+It reduces all configuration options to a minimum set of options.
+
+```
+$ make savedefconfig DEFCONFIG=my_defconfig
+```
+
+Configuration file `my_defconfig` is saved in Buildroot's source tree. Here is an example of
+a configuration file which selects a preinstalled toolchain:
+
+```shell
+BR2_arcle=y
+BR2_archs38=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
+BR2_TOOLCHAIN_EXTERNAL_PATH="/tools/toolchains/arc-2023.03/arc-linux-gnu"
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_5_16=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM_GLIBC=y
+# BR2_TOOLCHAIN_EXTERNAL_INET_RPC is not set
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+BR2_TOOLCHAIN_EXTERNAL_FORTRAN=y
+BR2_TARGET_GENERIC_HOSTNAME="zebu_hs"
+BR2_TARGET_GENERIC_ISSUE="Welcome to the HAPS Development Platform"
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION=y
+BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE="5.16"
+BR2_LINUX_KERNEL_DEFCONFIG="haps_hs_smp"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+```
+
+# Using Custom Configuration Files
+
+You can place a custom configuration file in `config` directory in Buildroot's source tree.
+It allows you to use custom configuration files as usual:
+
+```
+make my_defconfig
+```
+
+You can use `defconfig` command and `DEFCONFIG` environment variable to pass a path to the configuration file:
+
+```shell
+# Using an absolute path
+$ make defconfig DEFCONFIG=/home/user/buildroot/my_defconfig
+
+# Using a relative path (it's always relative to Buildroot's source tree)
+$ make defconfig DEFCONFIG=my_defconfig
 ```
