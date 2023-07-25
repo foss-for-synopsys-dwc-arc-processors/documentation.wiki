@@ -1,3 +1,8 @@
+# Preface
+
+This guide contains a bunch of recipes which may be useful while building Linux kernel
+for Synopsys ARC processors. Consider reading [the Buildroot user manual](https://buildroot.org/downloads/manual/manual.html) for details.
+
 # Building in a Separate Directory
 
 It's a good practice to build Linux images using Buildroot out of main sources tree:
