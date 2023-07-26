@@ -59,3 +59,10 @@ Build images:
 $ make vdk_defconfig
 $ make
 ```
+
+Linux kernel and filesystem images reside in `output/images` now:
+
+```shell
+$ ls output/images/
+rootfs.ext2  rootfs.tar  vmlinux
+```
