@@ -59,7 +59,7 @@ Build the filesystem image:
 make
 ```
 
-# Build the Linux Kernel
+# Building the Linux Kernel Without Linking with Root Filesystem
 
 Clone a Linux kernel repository and choose a version you want:
 
@@ -68,3 +68,44 @@ $ git clone https://github.com/torvalds/linux
 $ cd linux
 $ git checkout v6.4
 ```
+
+Configure the kernel:
+
+```shell
+$ make ARCH=arc haps_hs_defconfig
+```
+
+Put the toolchain to `PATH` environment variable and build the kernel:
+
+```shell
+$ export PATH=/tools/toolchains/arc-linux-gnu:$PATH
+$ make ARCH=arc CROSS_COMPILE=arc-linux-
+```
+
+The Linux kernel is saved as `vmlinux` file.
+
+# Building the Linux Kernel With Linking with Root Filesystem
+
+To link the Linux kernel with previously built root filesystem image (with `.cpio` extension), it's necessary to
+set `CONFIG_INITRAMFS_SOURCE` options for the kernel. Configure the kernel and enter a configuration menu:
+
+```shell
+$ make ARCH=arc haps_hs_defconfig
+$ make ARCH=arc menuconfig
+```
+
+Fill `CONFIG_INITRAMFS_SOURCE` parameter with a path to `rootfs.cpio`, which was built previously:
+
+```
+General setup -> Initial RAM filesystem and RAM disk support
+                 -> Initramfs source file(s) -> <Buildroot-source-tree>/output/images/rootfs.cpio
+```
+
+Put the toolchain to `PATH` environment variable and build the kernel:
+
+```shell
+$ export PATH=/tools/toolchains/arc-linux-gnu:$PATH
+$ make ARCH=arc CROSS_COMPILE=arc-linux-
+```
+
+The Linux kernel with root file system is saved as `vmlinux` file.
