@@ -96,7 +96,7 @@ on and vice versa. Therefore to use networking in target it is required to eithe
 Run VHub application as `root`:
 
 ```
-# VirtualAndRealWorldIO/VHub/vhub -f VirtualAndRealWorldIO/VHub/vhub.conf
+# <VDK-directory>/VirtualAndRealWorldIO/VHub/vhub -f VirtualAndRealWorldIO/VHub/vhub.conf
 ```
 
 In another console launch VDK:
