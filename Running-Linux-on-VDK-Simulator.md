@@ -17,5 +17,5 @@ $ sudo yum install SDL.i686
 Setup an environment:
 
 ```shell
-source <VDK-directory>/setup.sh
+$ source <VDK-directory>/setup.sh
 ```
