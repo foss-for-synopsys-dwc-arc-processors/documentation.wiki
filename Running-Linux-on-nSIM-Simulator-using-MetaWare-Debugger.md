@@ -23,3 +23,8 @@ Using a predefined TCF template:
 mdb -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
     -prop=nsim_isa_rtc_option=1 -nsim -noprofile -run -cl vmlinux
 ```
+
+# Running Multi-Core ARC HS38 Linux Kernel
+
+> ℹ️ The kernel must be built with `haps_hs_smp_defconfig` Linux configuration.
+
