@@ -70,10 +70,11 @@ External toolchain C library -> (X) uClibc/uClibc-ng
 
 # Selecting a Preinstalled Toolchain
 
-A procedure is the same as for selecting a prebuilt toolchain except just one option:
+A procedure is the same as for selecting a prebuilt toolchain except these ones:
 
 ```
 Toolchain origin -> (X) Pre-installed toolchain
+Toolchain path -> /tools/toolchains/arc-linux-gnu
 ```
 
 # Creating a Custom Configuration File
