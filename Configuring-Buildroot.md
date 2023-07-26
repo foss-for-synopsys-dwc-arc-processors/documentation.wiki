@@ -73,8 +73,8 @@ External toolchain C library -> (X) uClibc/uClibc-ng
 A procedure is the same as for selecting a prebuilt toolchain except these ones:
 
 ```
-Toolchain origin -> (X) Pre-installed toolchain
-Toolchain path -> /tools/toolchains/arc-linux-gnu
+Toolchain -> Toolchain origin -> (X) Pre-installed toolchain
+Toolchain -> Toolchain path -> /tools/toolchains/arc-linux-gnu
 ```
 
 # Creating a Custom Configuration File
