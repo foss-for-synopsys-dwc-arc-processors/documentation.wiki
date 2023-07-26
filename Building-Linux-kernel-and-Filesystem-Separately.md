@@ -59,7 +59,7 @@ Build the filesystem image:
 make
 ```
 
-# Building the Linux Kernel Without Linking with Root Filesystem
+# Building the Linux Kernel Without Initial Root Filesystem
 
 Clone a Linux kernel repository and choose a version you want:
 
@@ -84,7 +84,7 @@ $ make ARCH=arc CROSS_COMPILE=arc-linux-
 
 The Linux kernel is saved as `vmlinux` file.
 
-# Building the Linux Kernel With Linking with Root Filesystem
+# Building the Linux Kernel With Initial Root Filesystem
 
 To link the Linux kernel with previously built root filesystem image (with `.cpio` extension), it's necessary to
 set `CONFIG_INITRAMFS_SOURCE` options for the kernel. Configure the kernel and enter a configuration menu:
