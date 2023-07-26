@@ -12,7 +12,7 @@ The version is [2023.03](https://github.com/foss-for-synopsys-dwc-arc-processors
 Clone Buildroot:
 
 ```shell
-$ Clone the latest Buildroot
+# Clone the latest Buildroot
 $ git clone https://git.busybox.net/buildroot
 
 # ... or use a custom repository for support of ARCv3 targets
@@ -57,4 +57,14 @@ Build the filesystem image:
 
 ```shell
 make
+```
+
+# Build the Linux Kernel
+
+Clone a Linux kernel repository and choose a version you want:
+
+```shell
+$ git clone https://github.com/torvalds/linux
+$ cd linux
+$ git checkout v6.4
 ```
