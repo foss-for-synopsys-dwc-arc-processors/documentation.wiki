@@ -5,7 +5,7 @@ for Synopsys ARC processors. Consider reading [the Buildroot user manual](https:
 
 # Building in a Separate Directory
 
-It's a good practice to build Linux images using Buildroot out of main source tree:
+It's a good practice to build Linux images out of the main source tree:
 
 ```shell
 $ git clone https://git.busybox.net/buildroot
