@@ -66,3 +66,16 @@ Linux kernel and filesystem images reside in `output/images` now:
 $ ls output/images/
 rootfs.ext2  rootfs.tar  vmlinux
 ```
+
+# Running Linux on VDK
+
+ARC HS VDK already includes Linux kernel image and root file system image.
+Save old images and replace them with your newly generated files:
+
+```shell
+$ cd <VDK-directory>/skins/ARC-Linux
+$ mv rootfs.ARCv2.ext2{,.orig}
+$ cp <Buildroot-source-tree>/output/images/rootfs.ext2 rootfs.ARCv2.ext2
+$ mv ARCv2/vmlinux_smp{,.orig}
+$ cp <Buildroot-source-tree>/output/images/vmlinux ARCv2/vmlinux_smp
+```
