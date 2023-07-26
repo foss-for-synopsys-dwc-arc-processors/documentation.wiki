@@ -71,3 +71,8 @@ $ mv ARCv2/vmlinux_smp{,.orig}
 $ cp <Buildroot-source-tree>/output/images/vmlinux ARCv2/vmlinux_smp
 ```
 
+Run a simulator:
+
+```shell
+$ <VDK-directory>/skins/ARC-Linux/start_interactive.tcl
+```
