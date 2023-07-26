@@ -1,0 +1,25 @@
+# Preface
+
+It's possible to run a Linux kernel on nSIM simulator using MetaWare debugger. It's just another way of
+running the kernel using nSIM. However, it allows to run not only UP configuration, but SMP too.
+
+# Running Single-Core ARC HS38 Linux Kernel
+
+> ℹ️ The kernel must be built with `haps_hs_defconfig` Linux configuration.
+
+Passing all configurations manually:
+
+```
+mdb -nsim -av2hs -prop=cpunum=0 -mmuv4 -Xrtc -Xatomic -Xtimer0 -Xtimer1 -Xmpyd -Xqmpyh -Xdiv_rem \
+    -toggle=deadbeef=1 -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 -prop=mmu_pagesize=8192 \
+    -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 \
+    -icache=16384,64,2,o -dcache=16384,64,4,o -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 \
+    -prop=nsim_isa_ll64_option=1 -prop=nsim_isa_rtc_option=1 -prop=nsim_isa_core=3 -noprofile -run -cl vmlinux
+```
+
+Using a predefined TCF template:
+
+```
+mdb -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
+    -prop=nsim_isa_rtc_option=1 -nsim -noprofile -run -cl vmlinux
+```
