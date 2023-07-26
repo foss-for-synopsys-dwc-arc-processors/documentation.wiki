@@ -26,6 +26,18 @@ Select this option in a configuration menu:
 Target options -> Target Architecture -> (X) ARC (big endian)
 ```
 
+# Selecting a Linux Kernel Version
+
+By default, Buildroot selects the latest available version of the upstream Linux kernel. However, if you
+want to use a development branch with the latest patches and support of ARCv3 processor families, then
+consider using `arc64` branch of the development repository:
+
+```
+Kernel -> Kernel version -> Custom Git repository
+       -> URL of custom repository -> https://github.com/foss-for-synopsys-dwc-arc-processors/linux
+       -> Custom repository version -> arc64
+```
+
 # Selecting a Prebuilt Toolchain
 
 > ℹ️ Each release of a toolchain may demand a specific set of options which must be selected/deselected manually.
