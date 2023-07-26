@@ -34,3 +34,9 @@ Kernel -> [ ] Linux kernel
 Filesystem images -> [*] cpio the root filesystem # For use as an initial RAM filesystem
                   -> ext2/3/4 root filesystem     # For mounting from a storage
 ```
+
+Build the filesystem image:
+
+```shell
+make
+```
