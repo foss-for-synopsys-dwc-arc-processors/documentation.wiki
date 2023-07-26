@@ -1,7 +1,7 @@
 # Preface
 
-This guide is tested on VDK HS38x4 2020.09. VDK itself requires nSIM Pro license. ARC GNU toolchain 2023.03 is used
-for building a Linux kernel.
+This guide is tested on VDK HS38x4 2020.09. VDK itself requires nSIM Pro license.
+ARC GNU toolchain 2023.03 based on uClibc-ng library is used for building a Linux kernel.
 
 # Prerequisites
 
