@@ -10,7 +10,7 @@
 Clone a repository and create a build directory:
 
 ```shell
-$ Clone the latest Buildroot
+# Clone the latest Buildroot
 $ git clone https://git.busybox.net/buildroot
 
 # ... or use a custom repository for support of ARCv3 targets
