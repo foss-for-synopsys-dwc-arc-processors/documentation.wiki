@@ -38,6 +38,8 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [[Configuring Buildroot]]
 * [[Building Linux kernel and Filesystem Separately]]
 * [[Running Linux on nSIM Simulator]]
+* [[Running Linux on nSIM Simulator using MetaWare Debugger]]
+* [[Running Linux on VDK Simulator]]
 * [[Running Linux on QEMU Simulator]]
 
 # Eclipse IDE
