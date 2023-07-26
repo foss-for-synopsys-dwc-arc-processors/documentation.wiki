@@ -2,23 +2,14 @@
 
 This guide is tested on VDK HS38x4 2020.09. VDK itself requires nSIM Pro license.
 ARC GNU toolchain 2023.03 based on uClibc-ng library is used for building a Linux kernel.
+Ubuntu 18.04 is used as a host system.
 
 # Prerequisites
 
-Make sure that 32-bit `libSDL` is installed:
+Install packages for Ubuntu 18.04:
 
 ```shell
-# For RedHat/CentOS/Fedora with yum package manager
-$ sudo yum install SDL.i686
-
-# For RedHat/CentOS/Fedora with dnf package manager
-$ sudo yum install SDL.i686
-```
-
-Setup an environment:
-
-```shell
-$ source <VDK-directory>/setup.sh
+$ sudo apt install xterm libgl1-mesa-dri libsdl1.2debian
 ```
 
 # Build Linux Kernel and Filesystem Image
@@ -79,3 +70,4 @@ $ cp <Buildroot-source-tree>/output/images/rootfs.ext2 rootfs.ARCv2.ext2
 $ mv ARCv2/vmlinux_smp{,.orig}
 $ cp <Buildroot-source-tree>/output/images/vmlinux ARCv2/vmlinux_smp
 ```
+
