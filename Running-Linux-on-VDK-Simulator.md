@@ -102,7 +102,7 @@ Run VHub application as `root`:
 In another console launch VDK:
 
 ```
-$ ./skins/ARC-Linux/start_interactive.tcl
+$ <VDK-directory>/skins/ARC-Linux/start_interactive.tcl
 ```
 
 After VDK will load, start simulation. After Linux kernel will boot, login into system via UART console:
