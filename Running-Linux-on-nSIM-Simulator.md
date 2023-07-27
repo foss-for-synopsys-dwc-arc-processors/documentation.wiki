@@ -1,6 +1,7 @@
 # Table of Content
 
 * [Building and Running a Kernel for ARC HS 3x/4x with glibc](#building-and-running-a-kernel-for-arc-hs-3x4x-with-glibc)
+* [Building and Running a Kernel for ARC HS 3x/4x with uClibc-ng](#building-and-running-a-kernel-for-arc-hs-3x4x-with-uclibc-ng)
 * [Building and Running a Kernel for ARC 770 with uClibc-ng](#building-and-running-a-kernel-for-arc-770-with-uclibc-ng)
 * [Building and Running a Kernel for ARC HS5x with uClibc-ng](#building-and-running-a-kernel-for-arc-hs5x-with-uclibc-ng)
 * [Building and Running a Kernel for ARC HS6x with glibc](#building-and-running-a-kernel-for-arc-hs6x-with-glibc)
@@ -178,6 +179,33 @@ zebu_hs login:
 ```
 
 Username is `root` without a password. To halt target system issue `halt` command.
+
+# Building and Running a Kernel for ARC HS 3x/4x with uClibc-ng
+
+We use `haps_hs` configuration file for the Linux kernel - it corresponds to
+a single core (UP) configuration. Here is a corresponding configuration file for Buildroot:
+
+```shell
+BR2_arcle=y
+BR2_archs38=y
+BR2_TOOLCHAIN_EXTERNAL=y
+BR2_TOOLCHAIN_EXTERNAL_CUSTOM=y
+BR2_TOOLCHAIN_EXTERNAL_PATH="/tools/toolchains/arc-linux-uclibc"
+BR2_TOOLCHAIN_EXTERNAL_LOCALE=y
+BR2_TOOLCHAIN_EXTERNAL_HAS_SSP=y
+BR2_TOOLCHAIN_EXTERNAL_CXX=y
+BR2_TOOLCHAIN_EXTERNAL_HEADERS_5_16=y
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_CUSTOM_GIT=y
+BR2_LINUX_KERNEL_CUSTOM_REPO_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/linux"
+BR2_LINUX_KERNEL_CUSTOM_REPO_VERSION="arc64"
+BR2_LINUX_KERNEL_DEFCONFIG="haps_hs"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+```
+
+A process or building and running of the Linux kernel for ARC HS38 based on uClibc-ng
+is the same as for [glibc version](#building-and-running-a-kernel-for-arc-hs-3x4x-with-glibc).
 
 # Building and Running a Kernel for ARC 770 with uClibc-ng
 
