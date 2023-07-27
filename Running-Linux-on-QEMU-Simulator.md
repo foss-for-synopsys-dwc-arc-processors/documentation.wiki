@@ -23,6 +23,8 @@ $ qemu-system-arc64 -M virt -cpu hs6x -M virt,ram_start=0 -m 2G -display none -n
 
 # Networking in QEMU Using a User Level Network Interface
 
+## Configuring Networking
+
 Firstly, it's necessary to enable `BR2_SYSTEM_DHCP` option in Buildroot configuration.
 Just use `BR2_SYSTEM_DHCP=eth0` in your configuration file or use this option in a
 configuration menu:
@@ -91,11 +93,29 @@ PING 8.8.8.8 (8.8.8.8): 56 data bytes
 64 bytes from 8.8.8.8: seq=3 ttl=255 time=1.122 ms
 ```
 
+## Using SSH
+
 You can connect to the Linux kernel through SSH using a custom port 2022
 (it is forwarded to 22 port inside of QEMU machine). To add SSH server to the
-Linux image use `BR2_PACKAGE_OPENSSH=y` (`Target packages -> Networking applications -> [*] openssh`) option for Buildroot. Here is an example for
-connecting to the Linux using SSH:
+Linux image use `BR2_PACKAGE_OPENSSH=y` and `BR2_PACKAGE_HAVEGED=y` options for Buildroot:
 
 ```
-$ ssh root@127.0.0.1:2022
+Target packages -> Networking applications -> [*] openssh
+
+```
+
+Run Linux and create a user `user` and crate a home directory for the user:
+
+```
+# adduser user
+# mkdir -p /home/user
+```
+
+Here is an example for connecting to the Linux using SSH:
+
+```
+$ ssh -p 2022 user@127.0.0.1
+user@127.0.0.1's password:
+$ pwd
+/home/user
 ```
