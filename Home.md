@@ -19,6 +19,7 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [[Understanding GCC's Target Specific Options]]
 * [[Compatibility with MetaWare, nSIM and ARChitect]]
 * [Documentation for Development Platforms](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home)
+* [[Building QEMU]]
 
 # Debugging Baremetal Applications on Simulators
 
