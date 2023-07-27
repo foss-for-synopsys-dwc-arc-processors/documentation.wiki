@@ -240,7 +240,7 @@ Then run the image using nSIM:
 $ nsimdrv -propsfile arc700.props images/vmlinux
 ```
 
-Run the images without a property file:
+Run the image without a property file:
 
 ```
 $ nsimdrv -prop nsim_isa_family=a700 -prop nsim_isa_atomic_option=1 -prop nsim_mmu=3 -prop icache=32768,64,2,0 \
@@ -341,7 +341,7 @@ $ nsimdrv -propsfile hs5x.props images/loader
 ```
 
 
-Also, you can run the images without a property file:
+Run the image without a property file:
 
 ```
 $ nsimdrv -prop nsim_isa_family=av3hs -prop nsim_isa_dc_hw_prefetch=1 -prop nsim_isa_dual_issue_option=1 \
@@ -352,6 +352,16 @@ $ nsimdrv -prop nsim_isa_family=av3hs -prop nsim_isa_dc_hw_prefetch=1 -prop nsim
           -prop nsim_isa_number_of_external_interrupts=32 -prop nsim_isa_has_fp=1 -prop nsim_isa_fp_dds_option=1 \
           -prop nsim_isa_fp_div_option=1 -prop nsim_isa_fp_dp_option=1 -prop nsim_isa_fp_hp_option=1 -prop nsim_isa_fp_vec_option=1 \
           -prop nsim_isa_fp_wide_option=1 images/loader
+```
+
+Run the image using a predefined TCF file:
+
+```
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs58_full.tcf -prop icache=16384,64,4 -prop dcache=16384,64,2 \
+          -prop nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 -prop nsim_isa_number_of_external_interrupts=32 \
+          -prop nsim_isa_has_fp=1 -prop nsim_isa_fp_dds_option=1 -prop nsim_isa_fp_div_option=1 -prop nsim_isa_fp_dp_option=1 \
+          -prop nsim_isa_fp_hp_option=1 -prop nsim_isa_fp_vec_option=1 -prop nsim_isa_fp_wide_option=1 \
+          images/loader
 ```
 
 # Building and Running a Kernel for ARC HS6x with glibc
