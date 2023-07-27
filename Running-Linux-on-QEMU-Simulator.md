@@ -163,3 +163,11 @@ and add an option for building Ext2 filesystem image (`BR2_TARGET_ROOTFS_EXT2=y`
 Filesystem images -> [*] ext2/3/4 root filesystem
                   -> [ ] initial RAM filesystem linked into linux kernel
 ```
+
+Run the Linux kernel and initialize and external storage:
+
+```
+$ qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor none -kernel images/vmlinux \
+                  -append "root=/dev/vda ro" -drive file=images/rootfs.ext2,format=raw,id=hd0 \
+                  -device virtio-blk-device,drive=hd0
+```
