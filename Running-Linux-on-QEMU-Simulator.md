@@ -90,3 +90,12 @@ PING 8.8.8.8 (8.8.8.8): 56 data bytes
 64 bytes from 8.8.8.8: seq=2 ttl=255 time=0.558 ms
 64 bytes from 8.8.8.8: seq=3 ttl=255 time=1.122 ms
 ```
+
+You can connect to the Linux kernel through SSH using a custom port 2022
+(it is forwarded to 22 port inside of QEMU machine). To add SSH server to the
+Linux image use `BR2_PACKAGE_OPENSSH=y` (`Target packages -> Networking applications -> [*] openssh`) option for Buildroot. Here is an example for
+connecting to the Linux using SSH:
+
+```
+$ ssh root@127.0.0.1:2022
+```
