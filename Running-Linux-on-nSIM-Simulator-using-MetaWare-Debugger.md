@@ -20,7 +20,8 @@ mdb -nsim -av2hs -prop=cpunum=0 -mmuv4 -Xrtc -Xatomic -Xtimer0 -Xtimer1 -Xmpyd -
 Using a predefined TCF template:
 
 ```
-mdb -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
+mdb -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf \
+    -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
     -prop=nsim_isa_rtc_option=1 -nsim -noprofile -run -cl vmlinux
 ```
 
