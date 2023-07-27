@@ -204,7 +204,7 @@ BR2_LINUX_KERNEL_VMLINUX=y
 BR2_TARGET_ROOTFS_INITRAMFS=y
 ```
 
-A process or building and running of the Linux kernel for ARC HS38 based on uClibc-ng
+A process of building and running of the Linux kernel for ARC HS38 based on uClibc-ng
 is the same as for [glibc version](#building-and-running-a-kernel-for-arc-hs-3x4x-with-glibc).
 
 # Building and Running a Kernel for ARC 770 with uClibc-ng
