@@ -103,70 +103,8 @@ See more information about this in [here](https://github.com/foss-for-synopsys-d
 
 If you require full system emulation, the [GLibC tests](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Running-Glibc-Tests) show how to launch these and debug the running executable without having to the debug the whole kernel.
 
-## Debugging using QEMU
-Sometimes it is useful to get more information from the simulator than the one GDB has access to.
-There are a few ways to obtain more information.
 
-### Enhanced logging
-To enable logging, it is necessary to provide the enabled log levels with the `-d` flag. Some of the more relevant ones are:
-```shell
-in_asm          show target assembly code for each compiled TB
-nochain         do not chain compiled TBs so that "exec" and "cpu" show complete traces
-exec            show trace before each executed TB (lots of logs)
-cpu             show CPU registers before entering a TB (lots of logs)
-fpu             include FPU registers in the 'cpu' logging
-int             show interrupts/exceptions in short format
-mmu             log MMU-related activities
-unimp           log unimplemented functionality
-```
-To get a complete listing, run `qemu-system-arc -d help`
-Use `-D <logfile>` to dump the logs into a file instead of stdout.
-
-### Tracing
-
-QEMU provides a tracing infrastructure which may help in debugging or analyzing what happens within a simulation cycle.
-At this moment, there are two tracers added into ARC backend, one for MMU operations, and the other for exceptions:
-
-```c
-# mmu.c
-mmu_command(uint32_t address, const char *command, uint32_t pd0, uint32_t pd1) "[MMU] at 0x%08x, CMD=%s, PD0=0x%08x, PD1=0x%08x"
-
-# helper.c
-excp_info(uint32_t address, const char *name) "[IRQ] at 0x08, Exception=%s"
-```
-
-To run this tracing:
-
-1. Build with the `--enable-trace-backends=simple` configure parameter:
-2. Create a file with the events you want to trace. For example:
-
-```
-$ cat > events.trc << 'EOF'
-mmu_command
-excp_info
-EOF
-```
-
-3. Run the virtual machine to produce a trace file:
-```shell
-qemu-system-arc --trace events=events.trc ... # your normal QEMU invocation
-```
-
-4. Pretty-print the binary trace file:
-```
-$QEMU_SRC/scripts/simpletrace.py $QEMU_SRC/target/arc/trace-events trace-* # Override * with QEMU <pid>
-```
-
-# Testing
-Testing using QEMU as the simulator can be done in multiple ways.
-The currently configured testsuits are:
-- [Newlib Tests](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Running-Newlib-Tests)
-- [GCC Tests](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Running-GCC-Tests)
-- [GLibC Tests](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Running-Glibc-Tests)
-
-In general, the most transparent way is by using usermode emulation with binfmt for seamless execution. This is what is used in some of the GLibC tests mentioned above.
-
-## TCG tests
+# Running TCG Tests
 TCG is the internal language that powers QEMU.
 
 There are some assembly tests that validate the basic function of several instructions in QEMU.
