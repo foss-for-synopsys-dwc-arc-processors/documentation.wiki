@@ -1,3 +1,35 @@
+# Building QEMU
+
+Install all necessary prerequisites which are necessary for building QEMU: https://wiki.qemu.org/Hosts/Linux.
+Then prepare sources and a build directory:
+
+```bash
+git clone https://github.com/foss-for-synopsys-dwc-arc-processors/qemu
+mkdir -p qemu/build
+cd qemu/build
+```
+
+Configure QEMU (use your own `--prefix` value):
+
+```bash
+../configure --target-list=arc-softmmu,arc64-softmmu,arc-linux-user,arc64-linux-user \
+             --enable-debug --enable-debug-tcg --prefix=/tools/qemu
+```
+
+Build an install:
+
+```bash
+make
+make install
+```
+
+Configure your environment:
+
+```bash
+export QEMU_HOME="/tools/qemu"
+export PATH="${QEMU_HOME}/bin:$PATH"
+```
+
 (From https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/Building-QEMU-for-ARC,
 https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/QEMU-and-Zephyr,
 https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/QEMU-traces,
