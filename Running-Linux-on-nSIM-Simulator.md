@@ -5,6 +5,19 @@
 * [Building and Running a Kernel for ARC HS5x with uClibc-ng](#building-and-running-a-kernel-for-arc-hs5x-with-uclibc-ng)
 * [Building and Running a Kernel for ARC HS6x with glibc](#building-and-running-a-kernel-for-arc-hs6x-with-glibc)
 
+# UART Settings for Older Linux Kernels (v5.4 and Prior)
+
+nSIM 2019.06 onwards supports DW UART (in addition to the legacy ARC UART). This paved the way to running Linux image
+built for HAPS FPGA on nSIM. So starting with kernel version v5.5-rc1, `nsim_hs_smp_defconfig` and `nsim_hs_defconfig`
+defconfigs were merged with corresponding haps defconfigs and everything was switched to DW UART.
+
+For kernels v5.4 and prior (with ARC UART based configurations and DT) and/or older nSIM, the legacy ARC UART needs to be instantiated
+instead of `-prop=nsim_mem-dev=<...>` property presented in the guides:
+
+* For ARC770 use `-prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=5`
+* For ARC HS38 single-core use `-prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24`
+* For ARC HS38 multi-core configuration with IDU, use `-prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=0,use_connect=1`
+
 # Prerequisites
 
 Clone a repository and create a build directory:
