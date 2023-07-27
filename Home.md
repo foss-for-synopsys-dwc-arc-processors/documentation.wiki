@@ -35,8 +35,8 @@ Here is a list of all the documentation pages scattered across all repositories:
 # Building and Running Linux
 
 * [[Building Linux kernel with Filesystem Using Buildroot]]
-* [[Configuring Buildroot]]
 * [[Building Linux kernel and Filesystem Separately]]
+* [[Configuring Buildroot]]
 * [[Running Linux on nSIM Simulator]]
 * [[Running Linux on nSIM Simulator using MetaWare Debugger]]
 * [[Running Linux on VDK Simulator]]
