@@ -115,6 +115,13 @@ make
 make install
 ```
 
+Configure your environment:
+
+```bash
+export QEMU_HOME="/tools/qemu"
+export PATH="${QEMU_HOME}/bin:$PATH"
+```
+
 # Debugging
 
 QEMU provides several tools to debug both itself and the binary being executed.
