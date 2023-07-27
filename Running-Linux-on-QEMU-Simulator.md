@@ -167,7 +167,7 @@ Filesystem images -> [*] ext2/3/4 root filesystem
 Run the Linux kernel and initialize and external storage:
 
 ```
-$ qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor none -kernel images/vmlinux \
+$ qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor none -kernel vmlinux \
                   -append "root=/dev/vda ro" -drive file=images/rootfs.ext2,format=raw,id=hd0 \
                   -device virtio-blk-device,drive=hd0
 ```
