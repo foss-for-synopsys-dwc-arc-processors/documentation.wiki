@@ -35,23 +35,26 @@ https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/QEMU-and-Zephy
 https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/QEMU-traces,
 https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/Tips-and-Tricks-for-Troubleshooting)
 
-# Host environment
-On different GNU/Linux distributions, some packages are needed. I list them here, but for a recent one consult the original [prerequisite packages page](https://wiki.qemu.org/Hosts/Linux#Required_additional_packages).
+# Prerequisites
 
-#### Arch
+> ℹ️ Refer to [the official documentation](https://wiki.qemu.org/Hosts/Linux#Required_additional_packages) for details.
+
+## Arch
+
 ```shell
 sudo pacman -S git cmake ninja gperf ccache dfu-util dtc wget            \
                python-pip python-setuptools python-wheel xz file make
 ```
 
-#### Fedora
+## Fedora
+
 ```shell
 sudo dnf group install "Development Tools" "C Development Tools and Libraries"
 dnf install git cmake ninja-build gperf ccache dfu-util dtc wget         \
             python3-pip xz file glibc-devel.i686 libstdc++-devel.i686
 ```
 
-#### Ubuntu
+## Ubuntu
 ```shell
 sudo apt-get install --no-install-recommends git cmake ninja-build gperf \
                      ccache dfu-util device-tree-compiler wget           \
@@ -59,7 +62,8 @@ sudo apt-get install --no-install-recommends git cmake ninja-build gperf \
                      xz-utils file make gcc gcc-multilib
 ```
 
-#### Void
+## Void
+
 ```shell
 sudo xbps-install git cmake ninja gperf ccache dfu-util dtc wget  \
                   python3-pip python3-setuptools python3-wheel xz \
