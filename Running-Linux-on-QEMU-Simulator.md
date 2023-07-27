@@ -101,7 +101,7 @@ Linux image use `BR2_PACKAGE_OPENSSH=y` and `BR2_PACKAGE_HAVEGED=y` options for 
 
 ```
 Target packages -> Networking applications -> [*] openssh
-
+                -> Miscellaneous -> [*] haveged
 ```
 
 Run Linux and create a user `user` and crate a home directory for the user:
