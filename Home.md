@@ -13,14 +13,14 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [OpenOCD's Readme](https://github.com/foss-for-synopsys-dwc-arc-processors/openocd/blob/arc-0.9-dev-2021.09/doc/README.ARC)
 * [ARC Development Systems Forum Wiki ](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home)
 
-# Common Topics
+# General Topics
 
 * [[Synopsys ARC Processors and GNU Toolchains for Them]]
 * [[Understanding GCC's Target Specific Options]]
 * [[Compatibility with MetaWare, nSIM and ARChitect]]
 * [Documentation for Development Platforms](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home)
 
-# Common Topic Related to Simulators
+# General Topics Related to Simulators
 
 * [[Building QEMU]]
 * [[Profiling with QEMU]]
