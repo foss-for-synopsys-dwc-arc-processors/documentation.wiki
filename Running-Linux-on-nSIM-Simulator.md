@@ -124,7 +124,7 @@ Then run the image using nSIM:
 $ nsimdrv -propsfile hs4x.props images/vmlinux
 ```
 
-Also, you can run the images without a property file:
+Run the images without using a property file:
 
 ```
 $ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=3 -prop=chipid=0xffff -prop=nsim_isa_atomic_option=1 \
@@ -135,7 +135,16 @@ $ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=3 -prop=chipid=0xffff 
           -prop=nsim_isa_enable_timer_1=1 -prop=nsim_isa_number_of_interrupts=32 -prop=nsim_isa_number_of_external_interrupts=32 \
           -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 -prop=nsim_isa_pct_interrupt=1 \
           -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 -prop=nsim_isa_aps_feature=1 \
-          -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_rtc_option=1 -prop=nsim_isa_fpud_option=1 images/vmlinux
+          -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_rtc_option=1 -prop=nsim_isa_fpud_option=1 \
+          images/vmlinux
+```
+
+Run the image using a predefined TCF file:
+
+```
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf \
+          -prop nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
+          images/vmlinux
 ```
 
 You will see an kernel's initialization output:
