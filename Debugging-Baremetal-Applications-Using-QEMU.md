@@ -1,35 +1,3 @@
-# Building QEMU
-
-Install all necessary prerequisites which are necessary for building QEMU: https://wiki.qemu.org/Hosts/Linux.
-Then prepare sources and a build directory:
-
-```bash
-git clone https://github.com/foss-for-synopsys-dwc-arc-processors/qemu
-mkdir -p qemu/build
-cd qemu/build
-```
-
-Configure QEMU (use your own `--prefix` value):
-
-```bash
-../configure --target-list=arc-softmmu,arc64-softmmu,arc-linux-user,arc64-linux-user \
-             --enable-debug --enable-debug-tcg --prefix=/tools/qemu
-```
-
-Build an install:
-
-```bash
-make
-make install
-```
-
-Configure your environment:
-
-```bash
-export QEMU_HOME="/tools/qemu"
-export PATH="${QEMU_HOME}/bin:$PATH"
-```
-
 # Building and Debugging Applications
 
 QEMU supports running and debugging applications for ARC HS3x/HS4x, HS5x and HS6x families. Here is a
