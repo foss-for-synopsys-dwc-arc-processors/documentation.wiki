@@ -240,7 +240,7 @@ Then run the image using nSIM:
 $ nsimdrv -propsfile arc700.props images/vmlinux
 ```
 
-Also, you can run the images without a property file:
+Run the images without a property file:
 
 ```
 $ nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,64,2,0 \
@@ -248,6 +248,14 @@ $ nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_m
           -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 \
           -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 -prop=isa_counters=1 \
           -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 images/vmlinux
+```
+
+Run the image using a predefined TCF file:
+
+```
+$ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/arc770d.tcf \
+          -prop nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
+          images/vmlinux
 ```
 
 # Building and Running a Kernel for ARC HS5x with uClibc-ng
