@@ -152,3 +152,14 @@ to the Linux using SSH with TUN/TAP interface configured:
 ```
 $ ssh user@10.42.0.100
 ```
+
+# Mounting an External Filesystem Image
+
+It's possible to run Linux with an external filesystem image. Firstly,
+turn off linking an initial RAM filesystem into Linux kernel (`BR2_TARGET_ROOTFS_INITRAMFS=n`)
+and add an option for building Ext2 filesystem image (`BR2_TARGET_ROOTFS_EXT2=y`) in Buildroot:
+
+```
+Filesystem images -> [*] ext2/3/4 root filesystem
+                  -> [ ] initial RAM filesystem linked into linux kernel
+```
