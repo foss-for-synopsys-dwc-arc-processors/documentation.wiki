@@ -14,6 +14,7 @@ $ qemu-system-arc -M virt -cpu archs -display none -nographic -monitor none -m 2
 ```
 $ qemu-system-arc -M virt -cpu hs5x -M virt,ram_start=0 -m 2G \
                   -display none -nographic -monitor none -kernel loader
+```
 
 # Running a Kernel for ARC HS 6x
 
