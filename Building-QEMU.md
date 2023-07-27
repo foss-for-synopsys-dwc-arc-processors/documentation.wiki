@@ -86,7 +86,7 @@ Configure QEMU inside of the build directory (use your own `--prefix` value for 
 ```
 ../configure --target-list=arc-softmmu,arc64-softmmu,arc-linux-user,arc64-linux-user \
              --prefix=/tools/qemu --enable-debug --enable-debug-tcg --enable-trace-backends=simple \
-             --disable-plugins --skip-meson --disable-werror --disable-pie --enable-trace-backends=simple
+             --disable-plugins --skip-meson --disable-werror --disable-pie
 ```
 
 What options are responsible for what:
