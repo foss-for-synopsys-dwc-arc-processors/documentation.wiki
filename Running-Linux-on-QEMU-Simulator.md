@@ -119,3 +119,36 @@ user@127.0.0.1's password:
 $ pwd
 /home/user
 ```
+
+# Networking in QEMU Using TUN/TAP Network Interface
+
+TUN/TAP network interface allows interacting of the target with your host in both directions.
+For example, you can mount host’s NFS directories inside of the target.
+
+Configure TUN/TAP interface on host’s side (choose your own IP address instead of `10.42.0.1`):
+
+```
+$ sudo ip tuntap add tap1 mode tap
+$ sudo ip addr add 10.42.0.1/24 dev tap1
+$ sudo ip link set tap1 up
+```
+
+Run QEMU
+
+```
+$ qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor none -kernel vmlinux \
+                  -netdev tap,id=net0,ifname=tap1,script=no,downscript=no -device virtio-net-device,netdev=net0
+```
+
+Configure a network interface on target’s side:
+
+```
+# ifconfig eth0 10.42.0.100
+```
+
+After that you can connect to any Linux service without port forwarding. Here is an example of connecting
+to the Linux using SSH with TUN/TAP interface configured:
+
+```
+$ ssh user@10.42.0.100
+```
