@@ -44,6 +44,7 @@ Here is a table of toolchains, which are used in this guide:
 | ARC HS 6x | glibc | `/tools/toolchains/arc64-linux-gnu` | [2023.03](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_arc64_glibc_linux_install.tar.gz) |
 | ARC HS 5x | uClibc-ng | `/tools/toolchains/arc32-linux-uclibc` | [2023.03](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_arc32_uclibc_linux_install.tar.gz) |
 | ARC HS 3x/4x | glibc | `/tools/toolchains/arc-linux-gnu` | [2023.03](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_glibc_le_archs_linux_install.tar.gz) |
+| ARC HS 3x/4x | uClibc-ng | `/tools/toolchains/arc-linux-uclibc` | [2023.03](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_uclibc_le_archs_linux_install.tar.gz) |
 | ARC 700 | uClibc-ng | `/tools/toolchains/arc700-linux-uclibc` | [2023.03](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.03-release/arc_gnu_2023.03_prebuilt_uclibc_le_arc700_linux_install.tar.gz) |
 
 # Building and Running a Kernel for ARC HS 3x/4x with glibc
