@@ -255,6 +255,7 @@ Run the image using a predefined TCF file:
 ```
 $ nsimdrv -tcf $NSIM_HOME/etc/tcf/templates/arc770d.tcf \
           -prop nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 \
+          -prop=icache=32768,64,2,0 -prop=dcache=32768,64,4,0 \
           images/vmlinux
 ```
 
