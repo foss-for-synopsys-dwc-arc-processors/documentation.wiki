@@ -20,9 +20,11 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [[Compatibility with MetaWare, nSIM and ARChitect]]
 * [Documentation for Development Platforms](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home)
 
-# QEMU Related Topics
+# Common Topic Related to Simulators
 
 * [[Building QEMU]]
+* [[Profiling with QEMU]]
+* [[Profiling with nSIM/NCAM]]
 
 # Debugging Baremetal Applications on Simulators
 
