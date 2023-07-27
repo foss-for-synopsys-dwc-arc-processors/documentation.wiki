@@ -41,7 +41,7 @@ sudo xbps-install git cmake ninja gperf ccache dfu-util dtc wget  \
                   file make
 ```
 
-# Setup
+# Building QEMU
 
 Then prepare sources and a build directory:
 
@@ -73,11 +73,6 @@ What options are responsible for what:
 * `--disable-werror` — in case QEMU emits unexpected warnings.
 * `--disable-pie` — needed for older GCC (like in CentOS 7).
 
-To enable TCG testing, the `arc-elf32-gcc` and `arc64-elf-gcc` compilers must be available during configuration, and the following two arguments added to the command above:
-
-```shell
---cross-cc-arc=arc-elf32-gcc --cross-cc-arc64=arc64-elf-gcc
-```
 Build and install:
 
 ```shell
@@ -92,28 +87,16 @@ export QEMU_HOME="/tools/qemu"
 export PATH="${QEMU_HOME}/bin:$PATH"
 ```
 
-# Debugging
-
-QEMU provides several tools to debug both itself and the binary being executed.
-
-## Debugging using GDB
-
-QEMU has a GDBstub with which it allows an external GDB instance to connect directly to the running executable.
-See more information about this in [here](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Debugging-Baremetal-Applications-Using-QEMU#building-and-debugging-applications).
-
-If you require full system emulation, the [GLibC tests](https://github.com/foss-for-synopsys-dwc-arc-processors/experimental-documentation/wiki/Running-Glibc-Tests) show how to launch these and debug the running executable without having to the debug the whole kernel.
-
-
 # Running TCG Tests
-TCG is the internal language that powers QEMU.
 
-There are some assembly tests that validate the basic function of several instructions in QEMU.
+TCG is the internal language that powers QEMU. There are some assembly tests that validate the
+basic function of several instructions in QEMU.
 
-To run these, make sure that the compilers specified in '--cross-cc-arc' and '--cross-cc-arc64' are available during build time and when running the commands below:
+Firstly, make sure that QEMU if configured with `--cross-cc-arc=arc-elf32-gcc` and `--cross-cc-arc64=arc64-elf-gcc` options.
+Then after building QEMU use these commands to run TCG tests:
 
 ```shell
 make clean-tcg
 make build-tcg
 make check-tcg
 ```
-
