@@ -39,14 +39,14 @@ https://github.com/foss-for-synopsys-dwc-arc-processors/qemu/wiki/Tips-and-Trick
 
 > ℹ️ Refer to [the official documentation](https://wiki.qemu.org/Hosts/Linux#Required_additional_packages) for details.
 
-## Arch
+Install necessary packages for Arch:
 
 ```shell
 sudo pacman -S git cmake ninja gperf ccache dfu-util dtc wget            \
                python-pip python-setuptools python-wheel xz file make
 ```
 
-## Fedora
+Install necessary packages for Fedora:
 
 ```shell
 sudo dnf group install "Development Tools" "C Development Tools and Libraries"
@@ -54,7 +54,8 @@ dnf install git cmake ninja-build gperf ccache dfu-util dtc wget         \
             python3-pip xz file glibc-devel.i686 libstdc++-devel.i686
 ```
 
-## Ubuntu
+Install necessary packages for Ubuntu:
+
 ```shell
 sudo apt-get install --no-install-recommends git cmake ninja-build gperf \
                      ccache dfu-util device-tree-compiler wget           \
@@ -62,7 +63,7 @@ sudo apt-get install --no-install-recommends git cmake ninja-build gperf \
                      xz-utils file make gcc gcc-multilib
 ```
 
-## Void
+Install necessary packages for Void:
 
 ```shell
 sudo xbps-install git cmake ninja gperf ccache dfu-util dtc wget  \
