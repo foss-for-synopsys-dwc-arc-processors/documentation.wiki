@@ -38,6 +38,10 @@ Kernel -> Kernel version -> Custom Git repository
        -> Custom repository version -> arc64
 ```
 
+# Selecting a Linux Kernel Configuration File
+
+
+
 # Selecting a Prebuilt Toolchain
 
 > ℹ️ Each release of a toolchain may demand a specific set of options which must be selected/deselected manually.
