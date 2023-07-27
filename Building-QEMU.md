@@ -73,23 +73,38 @@ sudo xbps-install git cmake ninja gperf ccache dfu-util dtc wget  \
 
 # Setup
 
-Clone the repo into your source folder with `git clone https://github.com/foss-for-synopsys-dwc-arc-processors/qemu.git`
+Then prepare sources and a build directory:
 
-In a separate build folder, configure QEMU. A common configuration follows:
-```shell
-./configure --target-list=arc-softmmu,arc64-softmmu,arc-linux-user,arc64-linux-user \ # QEMU ARC targets
-            --prefix=/PATH/TO/INSTALL/QEMU           \ # where you want it installed
-            --enable-debug                           \ # for developers
-            --enable-debug-tcg                       \ # for developers
-            --enable-trace-backends=simple           \ # for developers
-            --disable-plugins                        \ # for developers
-            --skip-meson                             \ # Do not run meson on every build
-            --disable-werror                         \ # in case QEMU emits unexpected warnings
-            --disable-pie                            \ # needed for older GCCs (like CentOS 7)
-            --enable-trace-backends=simple             # for the tracing backends mentioned further ahead
+```bash
+git clone https://github.com/foss-for-synopsys-dwc-arc-processors/qemu
+mkdir -p qemu/build
+cd qemu/build
 ```
 
+Configure QEMU inside of the build directory (use your own `--prefix` value for installation path):
+
+```
+../configure --target-list=arc-softmmu,arc64-softmmu,arc-linux-user,arc64-linux-user \
+             --prefix=/tools/qemu --enable-debug --enable-debug-tcg --enable-trace-backends=simple \
+             --disable-plugins --skip-meson --disable-werror --disable-pie --enable-trace-backends=simple
+```
+
+What options are responsible for what:
+
+* `--target-list=arc-softmmu,arc64-softmmu,arc-linux-user,arc64-linux-user` — build QEMU both for these targets:
+  - `qemu-system-arc` — system emulation for ARC HS3x/4x/5x processors family;
+  - `qemu-system-arc64` — system emulation for ARC HS6x processors family;
+  - `qemu-arc` — user space Linux emulation for ARC HS3x/4x/5x processors family;
+  - `qemu-arc64` — user space Linux emulation for ARC HS6x processors family.
+* `--prefix=/tools/qemu` — an installation path.
+* `--enable-debug --enable-debug-tcg --enable-trace-backends=simple --disable-plugins` — options for development needs.
+* `--enable-trace-backends=simple` — for tracing (described in [[Profiling with QEMU]]).
+* `--skip-meson` — do not run Meson on every build.
+* `--disable-werror` — in case QEMU emits unexpected warnings.
+* `--disable-pie` — needed for older GCC (like in CentOS 7).
+
 To enable TCG testing, the `arc-elf32-gcc` and `arc64-elf-gcc` compilers must be available during configuration, and the following two arguments added to the command above
+
 ```shell
 --cross-cc-arc=arc-elf32-gcc --cross-cc-arc64=arc64-elf-gcc
 ```
