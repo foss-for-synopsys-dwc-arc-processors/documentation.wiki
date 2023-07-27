@@ -103,13 +103,12 @@ What options are responsible for what:
 * `--disable-werror` — in case QEMU emits unexpected warnings.
 * `--disable-pie` — needed for older GCC (like in CentOS 7).
 
-To enable TCG testing, the `arc-elf32-gcc` and `arc64-elf-gcc` compilers must be available during configuration, and the following two arguments added to the command above
+To enable TCG testing, the `arc-elf32-gcc` and `arc64-elf-gcc` compilers must be available during configuration, and the following two arguments added to the command above:
 
 ```shell
 --cross-cc-arc=arc-elf32-gcc --cross-cc-arc64=arc64-elf-gcc
 ```
-
-# Build and install
+Build and install:
 
 ```shell
 make
