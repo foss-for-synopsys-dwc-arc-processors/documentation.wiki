@@ -29,3 +29,39 @@ mdb -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf \
 
 > ℹ️ The kernel must be built with `haps_hs_smp_defconfig` Linux configuration.
 
+> ⚠️ `nsim_connect_*` properties are not supported in older nSIM (prior K-2015.06).
+> Please check the nSIM documentation to replace them with deprecated `nsim_mcip_*` properties.
+
+Running 2 cores using a predefined TCF template:
+
+```shell
+export NSIM_MULTICORE=1
+mdb -pset=1 -psetname=core0 -prop=ident=0x00000050 -cmpd=soc \
+    -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf \
+    -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=0,use_connect=1 \
+    -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 \
+    -prop=nsim_connect_ici=1 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 \
+    -prop=nsim_isa_pct_interrupt=1 -prop=nsim_isa_pct_interrupt=1 \
+    -noprofile vmlinux
+mdb -tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf \
+    -pset=2 -psetname=core1 -prop=ident=0x00000150 -cmpd=soc \
+    -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=0,use_connect=1 \
+    -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 \
+    -prop=nsim_connect_ici=1 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 \
+    -prop=nsim_isa_pct_interrupt=1 -prop=nsim_isa_pct_interrupt=1 \
+    -noprofile vmlinux
+mdb -multifiles=core0,core1 -cmpd=soc -run -cl
+```
+
+Running 4 cores using a predefined TCF template:
+
+```shell
+export NSIM_MULTICORE=1
+VMLINUX="vmlinux"
+COMMON="-tcf $NSIM_HOME/etc/tcf/templates/hs38_full.tcf -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=0,use_connect=1 -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 -prop=nsim_connect_ici=1 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_interrupt=1 -prop=nsim_isa_pct_interrupt=1 -noprofile"
+mdb -pset=1 -psetname=core0 -prop=ident=0x00000050 -cmpd=soc $COMMON $VMLINUX
+mdb -pset=2 -psetname=core1 -prop=ident=0x00000150 -cmpd=soc $COMMON $VMLINUX
+mdb -pset=3 -psetname=core2 -prop=ident=0x00000250 -cmpd=soc $COMMON $VMLINUX
+mdb -pset=4 -psetname=core3 -prop=ident=0x00000350 -cmpd=soc $COMMON $VMLINUX
+mdb -multifiles=core0,core1,core2,core3 -cmpd=soc -run -cl
+```
