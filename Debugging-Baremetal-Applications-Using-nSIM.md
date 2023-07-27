@@ -2,8 +2,6 @@
 
 nSIM supports running and debugging applications for all ARC families. Debugging is not supported for ARCv3 families yet.
 
-
-
 # Building and Running "Hello, World!"
 
 Consider a simple example code (save it as `main.c`):
