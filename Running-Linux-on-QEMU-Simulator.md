@@ -23,6 +23,14 @@ $ qemu-system-arc64 -M virt -cpu hs6x -M virt,ram_start=0 -m 2G -display none -n
 
 # Networking in QEMU Using a User Level Network Interface
 
+Firstly, it's necessary to enable `BR2_SYSTEM_DHCP` option in Buildroot configuration.
+Just use `BR2_SYSTEM_DHCP=eth0` in your configuration file or use this option in a
+configuration menu:
+
+```
+System configuration -> Network interface to configure through DHCP -> eth0
+```
+
 You can connect a QEMU machine to a network using a user level network interface by passing
 these additional options:
 
