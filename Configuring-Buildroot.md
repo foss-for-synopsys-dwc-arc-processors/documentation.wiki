@@ -40,7 +40,31 @@ Kernel -> Kernel version -> Custom Git repository
 
 # Selecting a Linux Kernel Configuration File
 
+You can select a Linux kernel configuration file in Buildroot configuration menu. For example:
 
+```
+Kernel -> Defconfig name -> haps_hs
+```
+
+You can find a complete list of all Linux kernel configuration files in `arch/arc/configs` directory
+of Linux kernel source tree:
+
+```
+$ ls -1 <path-to-kernel-source-tree>/arch/arc/configs
+axs101_defconfig
+axs103_defconfig
+axs103_smp_defconfig
+haps_hs_defconfig
+haps_hs_smp_defconfig
+hsdk_defconfig
+nsim_700_defconfig
+nsimosci_defconfig
+nsimosci_hs_defconfig
+nsimosci_hs_smp_defconfig
+tb10x_defconfig
+vdk_hs38_defconfig
+vdk_hs38_smp_defconfig
+```
 
 # Selecting a Prebuilt Toolchain
 
