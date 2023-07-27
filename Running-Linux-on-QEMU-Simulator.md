@@ -63,7 +63,7 @@ deleting routers
 adding dns 10.0.2.3
 ```
 
-Use `ifconfig` utility to ensure that an Ethernet interface is initialized successfully:
+Use `ifconfig` or `ping` utility to ensure that an Ethernet interface is initialized successfully:
 
 ```
 # ifconfig
@@ -82,4 +82,11 @@ lo        Link encap:Local Loopback
           TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000
           RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+# ping 8.8.8.8
+PING 8.8.8.8 (8.8.8.8): 56 data bytes
+64 bytes from 8.8.8.8: seq=0 ttl=255 time=15.418 ms
+64 bytes from 8.8.8.8: seq=1 ttl=255 time=0.701 ms
+64 bytes from 8.8.8.8: seq=2 ttl=255 time=0.558 ms
+64 bytes from 8.8.8.8: seq=3 ttl=255 time=1.122 ms
 ```
