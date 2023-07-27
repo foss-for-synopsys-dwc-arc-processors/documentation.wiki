@@ -1,7 +1,7 @@
 # Preface
 
 It's possible to run a Linux kernel on nSIM simulator using MetaWare debugger. It's just another way of
-running the kernel using nSIM. However, it allows to run not only UP configuration, but SMP too.
+running the kernel using nSIM. However, it allows to run not only UP configuration, but SMP configurations too.
 
 # Running Single-Core ARC HS38 Linux Kernel
 
