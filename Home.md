@@ -40,13 +40,24 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 # Building and Running Linux
 
+## Building ARC Linux
+
 * [[Building Linux kernel with Filesystem Using Buildroot]]
 * [[Building Linux kernel and Filesystem Separately]]
 * [[Configuring Buildroot and Linux Kernel]]
+
+## Running ARC Linux on Simulators
+
 * [[Building Linux for a Simulation and Running on nSIM]]
 * [[Running Linux on nSIM Using MetaWare Debugger]]
 * [[Running Linux on VDK]]
 * [[Running Linux on QEMU]]
+
+## Running ARC Linux on Hardware Platforms
+
+* [Building and Running OpenWRT for ARC **(original)**](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-Build-and-Run-OpenWRT-for-ARC)
+* [Building and Running ARC Linux for HSDK **(original)**](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/Getting-Started-with-Linux-on-ARC-HSDK)
+* [Building and Running ARC Linux for AXS103 Software Development Platform **(original)**](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
 
 # Eclipse IDE
 
