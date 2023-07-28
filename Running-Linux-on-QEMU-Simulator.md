@@ -11,6 +11,12 @@ $ qemu-system-arc -M virt -cpu archs -display none -nographic -monitor none -m 2
 
 # Running a Kernel for ARC HS 5x
 
+> ℹ️ Linux kernels for ARCv3 are loaded differently in comparison to kernels for ARCv1 and ARCv2.
+> Kernels for ARCv3 are always loaded from a physical address `0x0` instead of `0x80000000`.
+> A custom `loader` image is generated to distinguish it from a default `vmlinux` (`vmlinux` uses `0x80000000`
+> as a starting address in physical and virtual spaces). Thus, it's necessary to run QEMU with
+> `-M virt,ram_start=0` parameter.
+
 ```
 $ qemu-system-arc -M virt -cpu hs5x -M virt,ram_start=0 -m 2G -display none -nographic -monitor none -kernel loader
 ```
