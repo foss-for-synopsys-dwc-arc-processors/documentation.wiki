@@ -99,6 +99,12 @@ you will to initialize an network device manually after Linux is booted:
 ```
 # ifconfig eth0 up
 # udhcpc
+udhcpc: started, v1.35.0
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 10.0.2.15, server 10.0.2.2
+udhcpc: lease of 10.0.2.15 obtained from 10.0.2.2, lease time 86400
+deleting routers
+adding dns 10.0.2.3
 ```
 
 ## Using SSH
