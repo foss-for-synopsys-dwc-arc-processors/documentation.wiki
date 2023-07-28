@@ -23,7 +23,7 @@ $ qemu-system-arc64 -M virt -cpu hs6x -M virt,ram_start=0 -m 2G -display none -n
 
 # Networking in QEMU Using a User Level Network Interface
 
-## Configuring Networking
+## Configuring Network
 
 Firstly, it's necessary to enable `BR2_SYSTEM_DHCP` option in Buildroot configuration.
 Just use `BR2_SYSTEM_DHCP=eth0` in your configuration file or use this option in a
@@ -37,20 +37,20 @@ You can connect a QEMU machine to a network using a user level network interface
 these additional options:
 
 ```
--netdev user,id=net0 -device virtio-net-device,netdev=net0
+-netdev user,id=net0 -device virtio-net-device,netdev=net0 -device virtio-rng-pci 
 ```
 
 You can enable port forwarding for a set of ports. Here is an example for
 forwarding ports for FTP and SSH:
 
 ```
--netdev user,id=net0,hostfwd=tcp::2021-:21,hostfwd=tcp::2022-:22 -device virtio-net-device,netdev=net0
+-netdev user,id=net0,hostfwd=tcp::2021-:21,hostfwd=tcp::2022-:22 -device virtio-net-device,netdev=net0 -device virtio-rng-pci 
 ```
 
 Here is a full command line for running QEMU with support of networking and forwarding of ports for FTP and SSH:
 
 ```
-qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor none -kernel vmlinux \
+qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor none -kernel vmlinux -device virtio-rng-pci \
                 -netdev user,id=net0,hostfwd=tcp::2021-:21,hostfwd=tcp::2022-:22 -device virtio-net-device,netdev=net0
 ```
 
@@ -91,6 +91,14 @@ PING 8.8.8.8 (8.8.8.8): 56 data bytes
 64 bytes from 8.8.8.8: seq=1 ttl=255 time=0.701 ms
 64 bytes from 8.8.8.8: seq=2 ttl=255 time=0.558 ms
 64 bytes from 8.8.8.8: seq=3 ttl=255 time=1.122 ms
+```
+
+If you don't configure Buildroot with `BR2_SYSTEM_DHCP=eth0` option, then
+you will to initialize an network device manually after Linux is booted:
+
+```
+# ifconfig eth0 up
+# udhcpc
 ```
 
 ## Using SSH
