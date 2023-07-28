@@ -1,8 +1,10 @@
 Sometimes it is useful to get more information from the simulator than the one GDB has access to.
 There are a few ways to obtain more information.
 
-# Enhanced logging
+# Enhanced Logging
+
 To enable logging, it is necessary to provide the enabled log levels with the `-d` flag. Some of the more relevant ones are:
+
 ```shell
 in_asm          show target assembly code for each compiled TB
 nochain         do not chain compiled TBs so that "exec" and "cpu" show complete traces
@@ -13,13 +15,13 @@ int             show interrupts/exceptions in short format
 mmu             log MMU-related activities
 unimp           log unimplemented functionality
 ```
-To get a complete listing, run `qemu-system-arc -d help`
-Use `-D <logfile>` to dump the logs into a file instead of stdout.
+To get a complete listing, run `qemu-system-arc -d help`. Use `-D <logfile>` to dump the logs into a file instead of
+standard output.
 
 # Tracing
 
 QEMU provides a tracing infrastructure which may help in debugging or analyzing what happens within a simulation cycle.
-At this moment, there are two tracers added into ARC backend, one for MMU operations, and the other for exceptions:
+At this moment, there are two tracers added into ARC backend, one for MMU operations, and another for exceptions:
 
 ```c
 # mmu.c
@@ -29,24 +31,22 @@ mmu_command(uint32_t address, const char *command, uint32_t pd0, uint32_t pd1) "
 excp_info(uint32_t address, const char *name) "[IRQ] at 0x08, Exception=%s"
 ```
 
-To run this tracing:
-
-1. Build with the `--enable-trace-backends=simple` configure parameter:
-2. Create a file with the events you want to trace. For example:
+Firstly, build QEMU with the `--enable-trace-backends=simple` configure parameter. Then
+Create a file with the events you want to trace. For example, here is such file with name `events.trc`:
 
 ```
-$ cat > events.trc << 'EOF'
 mmu_command
 excp_info
-EOF
 ```
 
-3. Run the virtual machine to produce a trace file:
+Run the virtual machine to produce a trace file:
+
 ```shell
-qemu-system-arc --trace events=events.trc ... # your normal QEMU invocation
+$ qemu-system-arc --trace events=events.trc ...
 ```
 
-4. Pretty-print the binary trace file:
+Pretty-print the binary trace file (override `<pid>` with QEMU process id for you session):
+
 ```
-$QEMU_SRC/scripts/simpletrace.py $QEMU_SRC/target/arc/trace-events trace-* # Override * with QEMU <pid>
+$ <QEMU-source-tree-path>/scripts/simpletrace.py <QEMU-source-tree-path>/target/arc/trace-events trace-<pid>
 ```
