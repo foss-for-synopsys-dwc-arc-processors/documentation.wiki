@@ -58,6 +58,8 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [Building and Running OpenWRT for ARC **(original)**](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-Build-and-Run-OpenWRT-for-ARC)
 * [Building and Running ARC Linux for HSDK **(original)**](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/Getting-Started-with-Linux-on-ARC-HSDK)
 * [Building and Running ARC Linux for AXS103 Software Development Platform **(original)**](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
+* [[Debugging ARC Linux on Hardware Platforms Using MetaWare Debugger]]
+* [[Debugging ARC Linux on Hardware Platforms Using OpenOCD]]
 
 # Eclipse IDE
 
