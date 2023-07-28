@@ -31,6 +31,10 @@ There is a table with an a rough matching between `-mcpu` values and TCF templat
 | `arc64-elf-gcc` | `hs6x` | `hs68_full` | |
 | `arc64-elf-gcc` | `hs68` | `hs68_full` | |
 
+You need to use `arceb-` prefix for tools instead for `arc-` for big endian targets. Also you need to pass
+`-on nsim_isa_big_endian` to nSIM for big endian targets. Note that the toolchain for ARCv3 targets does
+not support big endian targets yet.
+
 Suppose that `main.c` contains an application to be debugged on nSIM:
 
 ```c
