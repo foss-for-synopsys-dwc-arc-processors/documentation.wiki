@@ -2,10 +2,19 @@
 
 nSIM supports running and debugging applications for all ARC families. Debugging is not supported for ARCv3 families yet.
 
-| Compiler | `-mcpu` | TCF | Additional NSIM options |
+There is no a definite match between TCF templates for nSIM and `-mcpu` values for GNU toolchain.
+If you want to build a program using GNU toolchain and run it on nSIM simulator , then you have two
+ways of finding right nSIM options:
+
+1. Find proper nSIM options in a compatibility table (**link to another page**).
+2. Use default TCF templates and additional nSIM options.
+
+There is a table with an a rough matching between `-mcpu` values and TCF templates with additional options:
+
+| Compiler | `-mcpu` | TCF | Additional nSIM options |
 | --- | --- | --- | --- |
-| `arc-elf32-gcc` | `hs` | `hs36_base` | `-on nsim_isa_ll64_option` |
-| `arc-elf32-gcc` | `hs34` | `hs36` | `-on nsim_isa_ll64_option` |
+| `arc-elf32-gcc` | `hs` | `hs36_base` |  |
+| `arc-elf32-gcc` | `hs34` | `hs36` | |
 | `arc-elf32-gcc` | `hs38` | `hs38_full` | |
 | `arc-elf32-gcc` | `hs38_linux` | `hs38_full` | `-on nsim_isa_fpud_option -on nsim_isa_fpud_div_option -on nsim_isa_fpu_mac_option -on nsim_isa_fpu_hp_option` |
 | `arc-elf32-gcc` | `archs` | `hs38_full` | `-p nsim_isa_mpy_option=2` |
