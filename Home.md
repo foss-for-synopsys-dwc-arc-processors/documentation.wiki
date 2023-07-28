@@ -40,6 +40,8 @@ Here is a list of all the documentation pages scattered across all repositories:
 
 # Building and Running Linux
 
+> ⚠️ All topics from Linux section will must be transferred to [Linux wiki](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki).
+
 ## Building ARC Linux
 
 * [[Building Linux kernel with Filesystem Using Buildroot]]
