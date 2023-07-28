@@ -2,6 +2,26 @@
 
 nSIM supports running and debugging applications for all ARC families. Debugging is not supported for ARCv3 families yet.
 
+| Compiler | `-mcpu` | TCF | Additional NSIM options |
+| --- | --- | --- | --- |
+| `arc-elf32-gcc` | `hs` | `hs36_base` | `-on nsim_isa_ll64_option` |
+| `arc-elf32-gcc` | `hs34` | `hs36` | `-on nsim_isa_ll64_option` |
+| `arc-elf32-gcc` | `hs38` | `hs38_full` | |
+| `arc-elf32-gcc` | `hs38_linux` | `hs38_full` | ??? |
+| `arc-elf32-gcc` | `archs` | `hs38_full` | `-p nsim_isa_mpy_option=2` |
+| `arc-elf32-gcc` | `em` | `em6_mini` | `-p nsim_isa_shift_option=3`, `-p nsim_isa_rgf_num_regs=32` |
+| `arc-elf32-gcc` | `em4` | `em6_mini` | `-p nsim_isa_shift_option=3`, `-p nsim_isa_rgf_num_regs=32` |
+| `arc-elf32-gcc` | `em4_dmips` | `em6_dmips` | |
+| `arc-elf32-gcc` | `em4_fpus` | `em6_dmips` | `-on nsim_isa_fpus_option` |
+| `arc-elf32-gcc` | `em4_fpuda` | `em6_dmips` | `-on nsim_isa_fpus_option`, `-on nsim_isa_fpuda_option` |
+| `arc-elf32-gcc` | `arcem` | `em6_dmips` | `-off nsim_isa_bitscan_option`, `-off nsim_isa_div_rem_option` |
+| `arc-elf32-gcc` | `arc700` | `arc770d` | |
+| `arc-elf32-gcc` | `arc600` | `arc625d` | |
+| `arc64-elf-gcc` | `hs5x` | `hs58_full` | `-on nsim_isa_ll64_option` |
+| `arc64-elf-gcc` | `hs58` | `hs58_full` | `-on nsim_isa_ll64_option` |
+| `arc64-elf-gcc` | `hs6x` | `hs68_full` | |
+| `arc64-elf-gcc` | `hs68` | `hs68_full` | |
+
 # Building and Running "Hello, World!"
 
 Consider a simple example code (save it as `main.c`):
