@@ -46,7 +46,7 @@ Here is a list of all the documentation pages scattered across all repositories:
 * [[Building Linux for a Simulation and Running on nSIM]]
 * [[Running Linux on nSIM Using MetaWare Debugger]]
 * [[Running Linux on VDK]]
-* [[Running Linux on QEMU Simulator]]
+* [[Running Linux on QEMU]]
 
 # Eclipse IDE
 
