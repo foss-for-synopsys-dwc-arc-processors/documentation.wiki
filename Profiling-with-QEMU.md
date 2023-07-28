@@ -1,6 +1,3 @@
-Sometimes it is useful to get more information from the simulator than the one GDB has access to.
-There are a few ways to obtain more information.
-
 # Enhanced Logging
 
 To enable logging, it is necessary to provide the enabled log levels with the `-d` flag. Some of the more relevant ones are:
