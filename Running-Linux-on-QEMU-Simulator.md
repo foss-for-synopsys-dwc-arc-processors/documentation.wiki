@@ -191,3 +191,24 @@ $ qemu-system-arc -M virt -cpu archs -m 2G -display none -nographic -monitor non
                   -append "root=/dev/vda ro" -drive file=images/rootfs.ext2,format=raw,id=hd0 \
                   -device virtio-blk-device,drive=hd0
 ```
+
+# Mounting a Shared Folder
+
+If you need shared folder access, add the following arguments to QEMU's command line:
+
+```
+-drive format=vvfat,id=hd0,file=fat:rw:/path/to/directory -device virtio-blk-device,drive=hd0
+```
+
+And the on guest's side:
+
+```
+# mount /dev/vda1
+# mount /dev/vda1 /mnt
+# touch /mnt/test.txt
+```
+
+Target will see contents on your directory as if it's a FAT partition on some drive without symbolic links, special attributes, etc.
+Target may do changes to the contents of this folder (with read/write permissions above).
+Host *must not* do any changes to the folder while target is using this shared folder,
+otherwise things will go seriously wrong (QEMU creates FAT table on start and then it's target which manipulates it but not host).
