@@ -66,6 +66,7 @@ Here is a list of all the documentation pages scattered across all repositories:
 ## eBPF Subsystem
 
 * [[Cross-compiling eBPF Programs]]
+* [[Building Linux Image for Working with eBPF in QEMU]]
 
 # Eclipse IDE
 
